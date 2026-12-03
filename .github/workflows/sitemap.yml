@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build sitemap.xml from fish-data files
+      - name: Build sitemap.xml
         run: |
           node -e '
             const fs = require("fs");
@@ -30,7 +30,8 @@ jobs:
                 urls.push(`  <url><loc>${domain}/?fish=${s[0]}</loc><priority>0.8</priority></url>`);
               }
             });
-            const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://sitemaps.org">\n${urls.join("\n")}\n</urlset>`;
+            const ns = "http://sitemaps.org";
+            const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="${ns}">\n${urls.join("\n")}\n</urlset>`;
             fs.writeFileSync("sitemap.xml", xml);
           '
       - name: Commit sitemap.xml
@@ -38,4 +39,4 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add sitemap.xml
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update sitemap.xml" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Fix sitemap namespace" && git push)
