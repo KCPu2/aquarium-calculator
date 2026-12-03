@@ -25,7 +25,7 @@
     "description": "Free aquarium volume, fish stocking compatibility, substrate weight, and heater wattage calculator for over 1,100 freshwater and saltwater species."
   }
   </script>
-  <link rel="stylesheet" href="style.css?v=22" />
+  <link rel="stylesheet" href="style.css?v=23" />
 </head>
 <body>
 <nav class="top-nav">
@@ -76,8 +76,10 @@
   <section class="card">
     <div class="card-header"><span class="step-badge">2</span><h2>Fish Stocking Checker</h2></div>
     <div>
+     <div style="position:relative;">
       <label>Search Species (<span id="species-count">0</span> available)</label>
-      <input type="text" id="inp-search" placeholder="Type e.g. Neon Tetra, Betta, Pleco..." oninput="filterFish()" />
+      <input type="text" id="inp-search" placeholder="Type e.g. Neon Tetra, Betta, Pleco..." oninput="filterFish()" autocomplete="off" />
+      <div class="autocomplete-list" id="autocomplete-list"></div>
     </div>
     <div class="stock-controls">
       <div><label>Select Species</label><select id="sel-fish"></select></div>
@@ -204,7 +206,16 @@
       <a class="species-pill" href="/122x46x53-aquarium-volume-litres-gallons.html">48x18x21 in (75 Gal) Volume</a>
     </div>
   </section>
-  
+
+  <section class="card">
+    <div class="card-header">
+      <span class="step-badge">i</span>
+      <h2>About &amp; Calculation Methodology</h2>
+    </div>
+    <p class="muted-small" style="line-height:1.55; margin-bottom:8px;"><strong>TheFishTankCalculator.com</strong> is an independent, free aquarium planning tool designed to help freshwater, brackish, and marine hobbyists check tank volume, species compatibility, substrate weight, and heater wattage in seconds.</p>
+    <p class="muted-small" style="line-height:1.55;">Stocking estimates account for adult body mass, minimum tank volume, social schooling needs, water salinity, and temperature overlap across 1,100+ species rather than a simple inch-per-gallon rule. For inquiries or species data suggestions, contact <a href="mailto:hello@thefishtankcalculator.com" style="color:var(--primary-dark);">hello@thefishtankcalculator.com</a>.</p>
+  </section>
+
   <footer>
     <h3>Disclaimer &amp; Complete Limitation of Liability</h3>
     <p>All calculations, species parameters, stocking estimates, and compatibility results provided on <strong>TheFishTankCalculator.com</strong> are supplied strictly &ldquo;as is&rdquo; and &ldquo;as available&rdquo; for general informational purposes only, and do not constitute professional, veterinary, engineering, or aquatic husbandry advice. Data and formulas are approximations that may contain errors or omissions (and this site may make mistakes affecting the accuracy of the calculation) and must be independently verified by you prior to purchasing equipment, altering water chemistry, or introducing livestock. You assume full responsibility and sole risk for your aquarium setup. To the maximum extent permitted by applicable law, <strong>TheFishTankCalculator.com</strong>, its owners, operators, and contributors expressly disclaim all warranties (express or implied) and waive all legal responsibility and liability in entirety for any direct, indirect, incidental, consequential, or special loss, damage, equipment malfunction, water or property damage, financial expense, or injury or death to aquatic life arising out of or in any way connected with the use of, or reliance upon, this website.</p>
@@ -227,6 +238,6 @@
 <script src="fish-data-10.js"></script>
 <script src="fish-data-11.js"></script>
 <script src="fish-data-12.js"></script>
-<script src="script.js?v=22"></script>
+<script src="script.js?v=23"></script>
 </body>
 </html>
