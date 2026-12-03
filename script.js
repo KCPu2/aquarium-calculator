@@ -111,7 +111,6 @@ function setUnit(newUnit) {
   unit = newUnit;
   calculateAll();
 }
-
 function addFish() {
   const id = document.getElementById("sel-fish").value;
   const qty = parseInt(document.getElementById("inp-qty").value) || 1;
