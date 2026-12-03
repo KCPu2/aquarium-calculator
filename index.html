@@ -3,7 +3,6 @@
   Copyright (c) 2026 TheFishTankCalculator.com. All rights reserved.
   Digital Signature: TFTC-AU-2026-8841-PROPRIETARY
 -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,19 +12,7 @@
   <meta name="description" content="TheFishTankCalculator.com — Free, instant aquarium calculator for 1,100+ freshwater and saltwater species. Calculate tank volume, fish stocking compatibility, substrate weight, and heater wattage." />
   <link rel="canonical" href="https://thefishtankcalculator.com" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect x='4' y='10' width='56' height='44' rx='10' fill='%23082f49'/%3E%3Cpath d='M44 32C38 25 27 25 21 32C27 39 38 39 44 32Z' fill='%2338bdf8'/%3E%3Cpath d='M21 32L13 25V39L21 32Z' fill='%237dd3fc'/%3E%3C/svg%3E" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "The Fish Tank Calculator",
-    "url": "https://thefishtankcalculator.com",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "All",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "Free aquarium volume, fish stocking compatibility, substrate weight, and heater wattage calculator for over 1,100 freshwater and saltwater species."
-  }
-  </script>
-  <link rel="stylesheet" href="style.css?v=23" />
+  <link rel="stylesheet" href="style.css?v=27" />
 </head>
 <body>
 <nav class="top-nav">
@@ -54,7 +41,7 @@
 
 <main class="container">
   <div class="ad-slot" id="ad-top">
-    <a href="mailto:advertise@thefishtankcalculator.com" class="ad-link">
+    <a href="mailto:advertise@://thefishtankcalculator.com" class="ad-link">
       <span class="ad-badge">SPONSOR</span>
       <span>Interested in sponsoring this site? <strong>Advertise Here</strong> &rarr;</span>
     </a>
@@ -72,11 +59,9 @@
       <div id="res-water-weight" class="muted-small">Estimated water weight: 63 kg (139 lbs)</div>
     </div>
   </section>
-
   <section class="card">
     <div class="card-header"><span class="step-badge">2</span><h2>Fish Stocking Checker</h2></div>
-    <div>
-     <div style="position:relative;">
+    <div style="position:relative;">
       <label>Search Species (<span id="species-count">0</span> available)</label>
       <input type="text" id="inp-search" placeholder="Type e.g. Neon Tetra, Betta, Pleco..." oninput="filterFish()" autocomplete="off" />
       <div class="autocomplete-list" id="autocomplete-list"></div>
@@ -95,8 +80,8 @@
       <div class="progress-track"><div class="progress-fill" id="stock-bar-fill"></div></div>
       <div id="res-compat" class="compat-note">Add fish above to check tank capacity, water type, temperature, and temperament.</div>
       <div class="share-row">
-        <button type="button" class="btn-share" id="btn-share" onclick="shareTank()">🔗 Copy Shareable Tank Link</button>
-        <button type="button" class="btn-clear" onclick="clearTank()">🗑️ Clear Tank</button>
+        <button type="button" class="btn-share" id="btn-share" onclick="shareTank()">&#128279; Copy Shareable Tank Link</button>
+        <button type="button" class="btn-clear" onclick="clearTank()">&#128465; Clear Tank</button>
       </div>
     </div>
   </section>
@@ -131,106 +116,127 @@
     </div>
   </section>
 
-  <section class="card seo-links-card">
-    <div class="card-header"><span class="step-badge">&#9733;</span><h2>Popular Fish Tank Size &amp; Stocking Calculators</h2></div>
-    <p class="muted-small" style="margin-bottom: 12px;">Quick-load minimum tank volume, temperature, and compatibility checks for popular aquarium species:</p>
-    <div class="species-links-grid" id="popular-species-links"></div>
-  </section>
-  <section class="card faq-card">
-    <div class="card-header"><span class="step-badge">?</span><h2>Aquarium Sizing &amp; Stocking FAQ</h2></div>
-    <!-- Detailed FAQ items covering volume calculation, weight, stocking limits, salinity, substrate, heaters, and tank cycling -->
-    <details class="faq-item" open>
-      <summary>How do I calculate my fish tank volume in litres and US gallons?</summary>
-      <p>Multiply internal length, width, and height in cm and divide by <strong>1,000</strong> for litres; multiply litres by <strong>0.264172</strong> for US gallons.</p>
-    </details>
-    <details class="faq-item">
-      <summary>How much does a full fish tank weigh?</summary>
-      <p>Freshwater is roughly <strong>1 kg per litre</strong> and saltwater is <strong>1.025 kg per litre</strong>, plus 15%–25% for the tank and stand.</p>
-    </details>
-    <details class="faq-item">
-      <summary>How many fish can I put in my aquarium?</summary>
-      <p>Base stocking on adult size, swimming space, and filtration rather than a simple inch-per-gallon rule; keep schooling fish in groups of 6+.</p>
-    </details>
-    <details class="faq-item">
-      <summary>What does 100% stocking mean on a fish tank calculator?</summary>
-      <p><strong>100%</strong> represents a fully stocked mature tank; beginners should aim for <strong>70% to 85%</strong> capacity for safety margins.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Can I mix freshwater and saltwater fish in the same tank?</summary>
-      <p><strong>No.</strong> Freshwater, brackish, and saltwater species require completely different chemistries and salinities.</p>
-    </details>
-    <details class="faq-item">
-      <summary>How much gravel, sand, or aqua soil do I need for an aquarium?</summary>
-      <p>Calculate volume using tank dimensions and substrate depth, then multiply by material-specific density factors for kilograms.</p>
-    </details>
-    <details class="faq-item">
-      <summary>What wattage aquarium heater do I need?</summary>
-      <p>Standard guidance is <strong>1 to 1.5 watts per litre</strong> (3–5 watts per US gallon) depending on room temperature.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Do I need to cycle my fish tank before adding fish?</summary>
-      <p><strong>Yes.</strong> Cycle for <strong>3 to 6 weeks</strong> to build beneficial nitrifying bacteria before adding livestock.</p>
-    </details>
-  </section>
-
-  <section class="card">
-    <div class="card-header">
-      <span class="step-badge">&#128214;</span>
-      <h2>Aquarium Sizing &amp; Stocking Guides</h2>
+  <details class="collapse-card">
+    <summary>
+      <span class="collapse-title">
+        <span class="step-badge">&#9733;</span>
+        <h2>Popular Fish Tank Size &amp; Stocking Calculators</h2>
+      </span>
+      <span class="collapse-arrow">&#9662;</span>
+    </summary>
+    <div class="collapse-body">
+      <p class="muted-small" style="margin-bottom: 12px;">Quick-load minimum tank volume, temperature, and compatibility checks for popular aquarium species:</p>
+      <div class="species-links-grid" id="popular-species-links"></div>
     </div>
-    <div class="species-links-grid">
-      <a class="species-pill" href="/how-many-neon-tetras-in-a-20-gallon.html">Neon Tetras in a 20-Gallon Tank</a>
-      <a class="species-pill" href="/how-many-guppies-in-a-10-gallon-tank.html">Guppies in a 10-Gallon Tank</a>
-      <a class="species-pill" href="/betta-fish-tank-size-guide.html">Betta Fish Minimum Tank Size</a>
-      <a class="species-pill" href="/bristlenose-pleco-tank-size.html">Bristlenose Pleco Tank Size</a>
-      <a class="species-pill" href="/goldfish-tank-size-guide.html">Goldfish Tank Size Guide</a>
-      <a class="species-pill" href="/angelfish-tank-size-and-mates.html">Angelfish Tank Size &amp; Mates</a>
-      <a class="species-pill" href="/cherry-shrimp-tank-size-guide.html">Cherry Shrimp Per Gallon</a>
-      <a class="species-pill" href="/oscar-fish-tank-size-guide.html">Oscar Fish Tank Size</a>
-      <a class="species-pill" href="/clownfish-tank-size-guide.html">Ocellaris Clownfish Tank Size</a>
-      <a class="species-pill" href="/corydoras-catfish-tank-size.html">Corydoras Catfish Tank Size</a>
-      <a class="species-pill" href="/how-much-gravel-or-sand-for-fish-tank.html">How Much Gravel or Sand Needed</a>
-      <a class="species-pill" href="/aquarium-heater-wattage-chart.html">Aquarium Heater Wattage Chart</a>
-      <a class="species-pill" href="/fish-for-a-10-gallon-tank.html">Best Fish for a 10-Gallon Tank</a>
-      <a class="species-pill" href="/fish-for-a-120-litre-tank.html">Best Fish for a 120-Litre Tank</a>
-      <a class="species-pill" href="/how-much-does-a-fish-tank-weigh.html">How Much Does a Fish Tank Weigh?</a>
-      <a class="species-pill" href="/30x30x30-aquarium-volume-litres-gallons.html">30x30x30 cm Cube Tank Volume</a>
-      <a class="species-pill" href="/45x28x30-aquarium-volume-litres-gallons.html">45x28x30 cm (10 Gal) Volume</a>
-      <a class="species-pill" href="/60x30x30-aquarium-volume-litres-gallons.html">60x30x30 cm (54L) Volume</a>
-      <a class="species-pill" href="/60x30x35-aquarium-volume-litres-gallons.html">60x30x35 cm (63L) Volume</a>
-      <a class="species-pill" href="/76x30x30-aquarium-volume-litres-gallons.html">30x12x12 in (20 Gal Long) Volume</a>
-      <a class="species-pill" href="/61x31x41-aquarium-volume-litres-gallons.html">24x12x16 in (20 Gal High) Volume</a>
-      <a class="species-pill" href="/91x31x41-aquarium-volume-litres-gallons.html">36x12x16 in (30 Gal) Volume</a>
-      <a class="species-pill" href="/91x46x41-aquarium-volume-litres-gallons.html">36x18x16 in (40 Gal Breeder)</a>
-      <a class="species-pill" href="/122x33x53-aquarium-volume-litres-gallons.html">48x13x21 in (55 Gal) Volume</a>
-      <a class="species-pill" href="/122x46x53-aquarium-volume-litres-gallons.html">48x18x21 in (75 Gal) Volume</a>
+  </details>
+  <details class="collapse-card">
+    <summary>
+      <span class="collapse-title">
+        <span class="step-badge">&#128214;</span>
+        <h2>Aquarium Sizing &amp; Stocking Guides</h2>
+      </span>
+      <span class="collapse-arrow">&#9662;</span>
+    </summary>
+    <div class="collapse-body">
+      <div class="species-links-grid">
+        <a class="species-pill" href="/how-many-neon-tetras-in-a-20-gallon.html">Neon Tetras in a 20-Gallon Tank</a>
+        <a class="species-pill" href="/how-many-guppies-in-a-10-gallon-tank.html">Guppies in a 10-Gallon Tank</a>
+        <a class="species-pill" href="/betta-fish-tank-size-guide.html">Betta Fish Minimum Tank Size</a>
+        <a class="species-pill" href="/bristlenose-pleco-tank-size.html">Bristlenose Pleco Tank Size</a>
+        <a class="species-pill" href="/goldfish-tank-size-guide.html">Goldfish Tank Size Guide</a>
+        <a class="species-pill" href="/angelfish-tank-size-and-mates.html">Angelfish Tank Size &amp; Mates</a>
+        <a class="species-pill" href="/cherry-shrimp-tank-size-guide.html">Cherry Shrimp Per Gallon</a>
+        <a class="species-pill" href="/oscar-fish-tank-size-guide.html">Oscar Fish Tank Size</a>
+        <a class="species-pill" href="/clownfish-tank-size-guide.html">Ocellaris Clownfish Tank Size</a>
+        <a class="species-pill" href="/corydoras-catfish-tank-size.html">Corydoras Catfish Tank Size</a>
+        <a class="species-pill" href="/how-much-gravel-or-sand-for-fish-tank.html">How Much Gravel or Sand Needed</a>
+        <a class="species-pill" href="/aquarium-heater-wattage-chart.html">Aquarium Heater Wattage Chart</a>
+        <a class="species-pill" href="/fish-for-a-10-gallon-tank.html">Best Fish for a 10-Gallon Tank</a>
+        <a class="species-pill" href="/fish-for-a-120-litre-tank.html">Best Fish for a 120-Litre Tank</a>
+        <a class="species-pill" href="/how-much-does-a-fish-tank-weigh.html">How Much Does a Fish Tank Weigh?</a>
+        <a class="species-pill" href="/30x30x30-aquarium-volume-litres-gallons.html">30x30x30 cm Cube Tank Volume</a>
+        <a class="species-pill" href="/45x28x30-aquarium-volume-litres-gallons.html">45x28x30 cm (10 Gal) Volume</a>
+        <a class="species-pill" href="/60x30x30-aquarium-volume-litres-gallons.html">60x30x30 cm (54L) Volume</a>
+        <a class="species-pill" href="/60x30x35-aquarium-volume-litres-gallons.html">60x30x35 cm (63L) Volume</a>
+        <a class="species-pill" href="/76x30x30-aquarium-volume-litres-gallons.html">30x12x12 in (20 Gal Long) Volume</a>
+        <a class="species-pill" href="/61x31x41-aquarium-volume-litres-gallons.html">24x12x16 in (20 Gal High) Volume</a>
+        <a class="species-pill" href="/91x31x41-aquarium-volume-litres-gallons.html">36x12x16 in (30 Gal) Volume</a>
+        <a class="species-pill" href="/91x46x41-aquarium-volume-litres-gallons.html">36x18x16 in (40 Gal Breeder)</a>
+        <a class="species-pill" href="/122x33x53-aquarium-volume-litres-gallons.html">48x13x21 in (55 Gal) Volume</a>
+        <a class="species-pill" href="/122x46x53-aquarium-volume-litres-gallons.html">48x18x21 in (75 Gal) Volume</a>
+      </div>
     </div>
-  </section>
-
-  <section class="card">
-    <div class="card-header">
-      <span class="step-badge">i</span>
-      <h2>About &amp; Calculation Methodology</h2>
+  </details>
+  <details class="collapse-card">
+    <summary>
+      <span class="collapse-title">
+        <span class="step-badge">?</span>
+        <h2>Aquarium Sizing &amp; Stocking FAQ</h2>
+      </span>
+      <span class="collapse-arrow">&#9662;</span>
+    </summary>
+    <div class="collapse-body">
+      <details class="faq-item">
+        <summary>How do I calculate my fish tank volume in litres and US gallons?</summary>
+        <p>Multiply internal length, width, and height in centimetres and divide by <strong>1,000</strong> to get litres. To convert litres to US gallons, multiply by <strong>0.264172</strong> (or multiply inches and divide by <strong>231</strong>).</p>
+      </details>
+      <details class="faq-item">
+        <summary>How much does a full fish tank weigh?</summary>
+        <p>Freshwater weighs approximately <strong>1 kg per litre</strong> (8.34 lbs per US gallon) and saltwater weighs <strong>1.025 kg per litre</strong>. Add <strong>15% to 25%</strong> for the glass aquarium, substrate, rocks, and stand.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How many fish can I put in my aquarium?</summary>
+        <p>Rather than relying on an outdated one-inch-per-gallon rule, base stocking on adult fish size, body mass, swimming length, and filtration capacity—and keep schooling species in groups of <strong>6 or more</strong>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What does 100% stocking mean on a fish tank calculator?</summary>
+        <p><strong>100%</strong> represents the maximum sustainable bioload for a mature, well-filtered aquarium. Beginners should aim for <strong>70% to 85%</strong> capacity to maintain a safe buffer against ammonia spikes.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I mix freshwater and saltwater fish in the same tank?</summary>
+        <p><strong>No.</strong> Freshwater, brackish, and marine (saltwater) fish require completely different water chemistry and salinity levels and cannot survive together.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How much gravel, sand, or aqua soil do I need for an aquarium?</summary>
+        <p>Multiply tank length &times; width &times; substrate depth (in cm) and divide by <strong>1,000</strong> to get substrate litres, then multiply by dry bulk density (<strong>1.55</strong> for gravel, <strong>1.70</strong> for sand, or <strong>0.90</strong> for aqua soil) to get kilograms.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What wattage aquarium heater do I need?</summary>
+        <p>A standard rule of thumb is <strong>1 to 1.5 watts per litre</strong> (3 to 5 watts per US gallon) depending on how warm your room stays relative to your target tropical temperature.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need to cycle my fish tank before adding fish?</summary>
+        <p><strong>Yes.</strong> Always cycle a new aquarium for <strong>3 to 6 weeks</strong> to establish beneficial nitrifying bacteria that convert toxic ammonia and nitrite into safer nitrate before introducing livestock.</p>
+      </details>
     </div>
-    <p class="muted-small" style="line-height:1.55; margin-bottom:10px;"><strong>TheFishTankCalculator.com</strong> is an independent, free aquarium planning tool built for freshwater, brackish, and marine hobbyists. Every calculation runs transparently using standard aquatic formulas:</p>
-    <ul class="muted-small" style="line-height:1.6; padding-left:18px; margin-bottom:10px;">
-      <li><strong>Tank Volume &amp; Water Weight:</strong> Calculated from internal dimensions (<code>Length &times; Width &times; Height &divide; 1,000</code> for Litres; <code>Litres &times; 0.264172</code> for US Gallons) with freshwater weight estimated at <code>1 kg/L</code> (<code>2.205 lbs/L</code>).</li>
-      <li><strong>Stocking &amp; Bioload Capacity:</strong> Evaluates total bioload using <code>Adult Length (cm) &times; Body Mass Factor &times; Quantity</code> (<code>2.5&times;</code> for small freshwater species &le;10 cm; <code>4.5&times;</code> for larger freshwater fish &gt;10 cm and saltwater species) divided by tank volume, alongside checks for minimum tank size, schooling group numbers, salinity match, and temperature overlap across 1,100+ species.</li>
-      <li><strong>Substrate Weight:</strong> Multiplies bed volume (<code>Length &times; Width &times; Depth &divide; 1,000</code>) by dry bulk density: <code>1.55 kg/L</code> (Gravel), <code>1.70 kg/L</code> (Sand), <code>0.90 kg/L</code> (Aqua Soil), or <code>1.45 kg/L</code> (Aragonite).</li>
-      <li><strong>Heater Sizing:</strong> Multiplies tank volume by ambient temperature rise (<code>1.0 W/L</code> for +5&deg;C, <code>1.3 W/L</code> for +8&deg;C, <code>1.6 W/L</code> for +12&deg;C) and rounds up to the nearest standard commercial heater wattage.</li>
-    </ul>
-    <p class="muted-small" style="line-height:1.55;">Spotted a missing species or have a suggestion to improve the calculator? We’d love to hear from you at <a href="mailto:hello@thefishtankcalculator.com" style="color:var(--primary-dark);">hello@thefishtankcalculator.com</a>.</p>
-  </section>
-  
+  </details>
+  <details class="collapse-card">
+    <summary>
+      <span class="collapse-title">
+        <span class="step-badge">i</span>
+        <h2>About &amp; Calculation Methodology</h2>
+      </span>
+      <span class="collapse-arrow">&#9662;</span>
+    </summary>
+    <div class="collapse-body">
+      <p class="muted-small" style="line-height:1.55; margin-bottom:10px;"><strong>TheFishTankCalculator.com</strong> is an independent, free aquarium planning tool built for freshwater, brackish, and marine hobbyists. Every calculation runs transparently using standard aquatic formulas:</p>
+      <ul class="muted-small" style="line-height:1.6; padding-left:18px; margin-bottom:10px;">
+        <li><strong>Tank Volume &amp; Water Weight:</strong> Derived from internal dimensions and standard weight equivalents.</li>
+        <li><strong>Stocking &amp; Bioload Capacity:</strong> Evaluates total bioload using species adult length, mass factors, and tank parameters across a database of 1,100+ species.</li>
+        <li><strong>Substrate Weight:</strong> Multiplies bed volume (<code>Length &times; Width &times; Depth &divide; 1,000</code>) by dry bulk density: <code>1.55 kg/L</code> (Gravel), <code>1.70 kg/L</code> (Sand), <code>0.90 kg/L</code> (Aqua Soil), or <code>1.45 kg/L</code> (Aragonite).</li>
+        <li><strong>Heater Sizing:</strong> Multiplies tank volume by ambient temperature rise (<code>1.0 W/L</code> for +5&deg;C, <code>1.3 W/L</code> for +8&deg;C, <code>1.6 W/L</code> for +12&deg;C) and rounds up to the nearest standard commercial heater wattage.</li>
+      </ul>
+      <p class="muted-small" style="line-height:1.55;">Spotted a missing species or have a suggestion to improve the calculator? We&rsquo;d love to hear from you at <a href="mailto:hello@thefishtankcalculator.com" style="color:var(--primary-dark);">hello@thefishtankcalculator.com</a>.</p>
+    </div>
+  </details>
   <footer>
-    <h3>Advertising &amp; Sponsorships</h3>
-    <p>Reach aquarium hobbyists planning new tank builds, fish stocking, and equipment purchases. For banner placements or sponsorships, email <a href="mailto:advertise@thefishtankcalculator.com" style="color:var(--primary-dark); font-weight:600;">advertise@thefishtankcalculator.com</a>.</p>
-    <h3>Disclaimer &amp; Complete Limitation of Liability</h3>
-    <p>All calculations, species parameters, stocking estimates, and compatibility results provided on <strong>TheFishTankCalculator.com</strong> are supplied strictly &ldquo;as is&rdquo; and &ldquo;as available&rdquo; for general informational purposes only, and do not constitute professional, veterinary, engineering, or aquatic husbandry advice. Data and formulas are approximations that may contain errors or omissions (and this site may make mistakes affecting the accuracy of the calculation) and must be independently verified by you prior to purchasing equipment, altering water chemistry, or introducing livestock. You assume full responsibility and sole risk for your aquarium setup. To the maximum extent permitted by applicable law, <strong>TheFishTankCalculator.com</strong>, its owners, operators, and contributors expressly disclaim all warranties (express or implied) and waive all legal responsibility and liability in entirety for any direct, indirect, incidental, consequential, or special loss, damage, equipment malfunction, water or property damage, financial expense, or injury or death to aquatic life arising out of or in any way connected with the use of, or reliance upon, this website.</p>
+    <h3>Advertise &amp; Sponsorships</h3>
+    <p>Reach aquarium hobbyists... Contact: <a href="mailto:advertise@://thefishtankcalculator.com">advertise@thefishtankcalculator.com</a>.</p>
     <h3>Privacy &amp; Legal</h3>
-    <p>This calculator executes locally within your browser and does not collect or store personal data. Third-party advertising partners (such as Google AdSense) may use cookies to serve ads. &copy; <span id="year"></span> <strong>TheFishTankCalculator.com</strong>. All rights reserved.</p>
+    <p>Local browser calculator; third-party cookies may apply. &copy; <span id="year"></span> <strong>TheFishTankCalculator.com</strong>. All rights reserved.</p>
+    <h3 id="disclaimer">Disclaimer &amp; Complete Limitation of Liability</h3>
+    <p>Provided strictly &ldquo;as is&rdquo; for informational purposes only (see full legal disclaimer in source code).</p>
   </footer>
-
 </main>
 
 <script>window.RAW_SPECIES = [];</script>
@@ -246,6 +252,47 @@
 <script src="fish-data-10.js"></script>
 <script src="fish-data-11.js"></script>
 <script src="fish-data-12.js"></script>
-<script src="script.js?v=24"></script>
+<script src="script.js?v=27"></script>
+</body>
+</html>
+
+
+  
+  <details class="collapse-card">
+    <summary>
+      <span class="collapse-title">
+        <span class="step-badge">i</span>
+        <h2>About &amp; Calculation Methodology</h2>
+      </span>
+      <span class="collapse-arrow">&#9662;</span>
+    </summary>
+    <div class="collapse-body">
+      <p class="muted-small" style="line-height:1.55; margin-bottom:10px;"><strong>TheFishTankCalculator.com</strong> provides transparent aquatic planning calculations for freshwater, brackish, and marine setups.</p>
+      <p class="muted-small" style="line-height:1.55;">For inquiries, feedback, or advertising info, contact <a href="mailto:hello@thefishtankcalculator.com" style="color:var(--primary-dark);">hello@thefishtankcalculator.com</a>.</p>
+    </div>
+  </details>
+
+  <footer>
+    <h3>Privacy &amp; Legal</h3>
+    <p>Calculations execute locally in your browser. &copy; <span id="year"></span> <strong>TheFishTankCalculator.com</strong>. All rights reserved.</p>
+    <h3 id="disclaimer">Disclaimer &amp; Complete Limitation of Liability</h3>
+    <p>Information provided on <strong>TheFishTankCalculator.com</strong> is for general informational purposes only. See the full methodology and liability disclaimers directly on [TheFishTankCalculator.com](https://thefishtankcalculator.com).</p>
+  </footer>
+</main>
+
+<script>window.RAW_SPECIES = [];</script>
+<script src="fish-data-1.js"></script>
+<script src="fish-data-2.js"></script>
+<script src="fish-data-3.js"></script>
+<script src="fish-data-4.js"></script>
+<script src="fish-data-5.js"></script>
+<script src="fish-data-6.js"></script>
+<script src="fish-data-7.js"></script>
+<script src="fish-data-8.js"></script>
+<script src="fish-data-9.js"></script>
+<script src="fish-data-10.js"></script>
+<script src="fish-data-11.js"></script>
+<script src="fish-data-12.js"></script>
+<script src="script.js?v=27"></script>
 </body>
 </html>
