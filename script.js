@@ -177,6 +177,13 @@ function removeFish(id) {
   triggerPulse();
 }
 
+function clearTank() {
+  stockedFish = [];
+  renderFishList();
+  calculateAll();
+  triggerPulse();
+}
+
 function renderFishList() {
   const list = document.getElementById("fish-list");
   list.innerHTML = "";
