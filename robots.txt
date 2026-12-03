@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aquarium-calculator-brh.pages.dev/
+Sitemap: https://thefishtankcalculator.com/sitemap.xml
