@@ -190,11 +190,11 @@ footer { margin-top: 28px; padding: 20px 0 36px; border-top: 1px solid #cbd5e1; 
 footer h3 { font-size: 0.88rem; color: var(--text); margin: 12px 0 4px; }
 footer ul { padding-left: 18px; margin-bottom: 8px; }
 footer a { color: var(--primary-dark); text-decoration: none; }
-/* SHARE TANK BUTTON */
-.share-row { margin-top: 12px; display: flex; }
-.btn-share {
+
+/* SHARE & CLEAR TANK BUTTONS */
+.share-row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-share, .btn-clear {
   background: #ffffff;
-  color: var(--primary-dark);
   border: 1.5px solid #bae6fd;
   padding: 8px 14px;
   border-radius: 9px;
@@ -203,7 +203,7 @@ footer a { color: var(--primary-dark); text-decoration: none; }
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
 }
-.btn-share:hover {
-  background: #e0f2fe;
-  border-color: var(--primary);
-}
+.btn-share { color: var(--primary-dark); }
+.btn-share:hover { background: #e0f2fe; border-color: var(--primary); }
+.btn-clear { color: var(--bad); border-color: #fecaca; }
+.btn-clear:hover { background: #fee2e2; border-color: var(--bad); }
