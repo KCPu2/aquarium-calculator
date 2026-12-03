@@ -43,7 +43,7 @@ const FISH_DB = (window.RAW_SPECIES || []).map(s => ({
 let unit = "metric";
 let stockedFish = [];
 
-function populateDropdown(filterText = "") {
+function populateDropdown(Text = "") {
   const selFish = document.getElementById("sel-fish");
   const term = filterText.toLowerCase().trim();
   selFish.innerHTML = "";
@@ -73,7 +73,39 @@ function populateDropdown(filterText = "") {
 }
 
 function filterFish() {
-  populateDropdown(document.getElementById("inp-search").value);
+  const query = document.getElementById("inp-search").value;
+  populateDropdown(query);
+
+  const acBox = document.getElementById("autocomplete-list");
+  if (!acBox) return;
+  const term = query.toLowerCase().trim();
+
+  if (term.length < 2) {
+    acBox.innerHTML = "";
+    return;
+  }
+
+  const matches = FISH_DB.filter(f =>
+    f.name.toLowerCase().includes(term) ||
+    f.category.toLowerCase().includes(term)
+  ).slice(0, 8);
+
+  acBox.innerHTML = matches.map(f =>
+    `<button type="button" class="ac-pill" onclick="pickAutocomplete('${f.id}')">+ ${f.name} (${f.minLitres}L)</button>`
+  ).join("");
+}
+
+function pickAutocomplete(id) {
+  const sel = document.getElementById("sel-fish");
+  sel.value = id;
+  const fishObj = FISH_DB.find(f => f.id === id);
+  if (fishObj && fishObj.schoolMin) {
+    document.getElementById("inp-qty").value = fishObj.schoolMin;
+  }
+  addFish();
+  document.getElementById("inp-search").value = "";
+  document.getElementById("autocomplete-list").innerHTML = "";
+  populateDropdown("");
 }
 
 function triggerPulse() {
