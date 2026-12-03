@@ -6,7 +6,7 @@
 (function () {
   const allowedHosts = [
     "thefishtankcalculator.com",
-    "://thefishtankcalculator.com",
+    "www.thefishtankcalculator.com",
     "localhost",
     "127.0.0.1"
   ];
@@ -16,11 +16,7 @@
   if (host && !allowedHosts.includes(host) && !isPreview) {
     window.RAW_SPECIES = [];
     document.addEventListener("DOMContentLoaded", function () {
-      document.body.innerHTML =
-        '<div style="font-family:sans-serif;padding:40px;text-align:center;">' +
-        '<h2>Unauthorized Copy</h2>' +
-        '<p>This calculator is licensed exclusively to <a href="https://thefishtankcalculator.com">TheFishTankCalculator.com</a>.</p>' +
-        '</div>';
+      document.body.innerHTML = `<div style="font-family:sans-serif;padding:40px;text-align:center;"><h2>Unauthorized Copy</h2><p>This calculator is licensed exclusively to <a href="https://thefishtankcalculator.com">TheFishTankCalculator.com</a>.</p></div>`;
     });
   }
 })();
