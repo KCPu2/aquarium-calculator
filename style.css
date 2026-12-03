@@ -155,3 +155,27 @@ input:focus, select:focus { outline: none; border-color: var(--primary); backgro
 
 footer { margin-top: 24px; padding: 18px 0 32px; border-top: 1px solid #cbd5e1; font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
 footer h3 { font-size: 0.84rem; color: var(--text); margin: 12px 0 4px; }
+
+/* INSTANT SPECIES AUTOCOMPLETE PILLS */
+.autocomplete-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ac-pill {
+  background: #f0f9ff;
+  border: 1.5px solid #bae6fd;
+  color: var(--primary-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.ac-pill:hover {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
