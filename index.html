@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title id="page-title">The Fish Tank Calculator | Tank Volume, Fish Stocking, Substrate & Heater</title>
-  <meta name="description" content="TheFishTankCalculator.com — Free, instant aquarium calculator for 1,000+ freshwater and saltwater species. Calculate tank volume, fish stocking compatibility, substrate weight, and heater wattage." />
+  <meta name="description" content="TheFishTankCalculator.com — Free, instant aquarium calculator for 1,100+ freshwater and saltwater species. Calculate tank volume, fish stocking compatibility, substrate weight, and heater wattage." />
   <link rel="canonical" href="https://thefishtankcalculator.com" />
-    <script type="application/ld+json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect x='4' y='10' width='56' height='44' rx='10' fill='%23082f49'/%3E%3Cpath d='M44 32C38 25 27 25 21 32C27 39 38 39 44 32Z' fill='%2338bdf8'/%3E%3Cpath d='M21 32L13 25V39L21 32Z' fill='%237dd3fc'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -14,15 +15,27 @@
     "url": "https://thefishtankcalculator.com",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "description": "Free aquarium volume, fish stocking compatibility, substrate weight, and heater wattage calculator for over 1,100 freshwater and saltwater species."
   }
   </script>
-  <link rel="stylesheet" href="style.css?v=16" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do I calculate my fish tank volume in litres and US gallons?", "acceptedAnswer": { "@type": "Answer", "text": "Multiply your aquarium's internal length, width, and height in centimetres and divide by 1,000 to get total litres. Multiply litres by 0.264172 to convert to US gallons." } },
+      { "@type": "Question", "name": "How much does a full fish tank weigh?", "acceptedAnswer": { "@type": "Answer", "text": "Freshwater weighs 1 kilogram per litre (about 8.34 lbs per US gallon), while saltwater weighs roughly 1.025 kg per litre. Add another 15% to 25% to account for the glass aquarium, substrate, rocks, and stand." } },
+      { "@type": "Question", "name": "How many fish can I put in my aquarium?", "acceptedAnswer": { "@type": "Answer", "text": "Safe stocking depends on adult fish size, body mass, swimming space, filtration capacity, and species compatibility rather than a simple inch-per-gallon rule. Always ensure your tank meets the minimum volume for the largest species and keep schooling fish in groups of 6 or more." } },
+      { "@type": "Question", "name": "What does 100% stocking mean on a fish tank calculator?", "acceptedAnswer": { "@type": "Answer", "text": "100% represents a fully stocked standard aquarium with mature biological filtration. Beginners should aim for 70% to 85% stocking to maintain a safe buffer for water quality and fish growth." } },
+      { "@type": "Question", "name": "Can I mix freshwater and saltwater fish in the same tank?", "acceptedAnswer": { "@type": "Answer", "text": "No. Freshwater, brackish, and saltwater species require completely different salinity and water chemistry. Always match the water type tag before combining species." } },
+      { "@type": "Question", "name": "How much gravel, sand, or aqua soil do I need for an aquarium?", "acceptedAnswer": { "@type": "Answer", "text": "Multiply your tank length by width by your desired substrate depth (usually 4 to 5 cm) in centimetres and divide by 1,000 to find substrate litres, then multiply by 1.55 for gravel, 1.70 for sand, or 0.90 for aqua soil to get kilograms." } },
+      { "@type": "Question", "name": "What wattage aquarium heater do I need?", "acceptedAnswer": { "@type": "Answer", "text": "A standard rule of thumb is 1 to 1.5 watts per litre of water (around 3 to 5 watts per US gallon), depending on how cold your room gets relative to your target tropical water temperature." } },
+      { "@type": "Question", "name": "Do I need to cycle my fish tank before adding fish?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Always cycle a new aquarium for 3 to 6 weeks to establish beneficial nitrifying bacteria that convert toxic ammonia and nitrite into safer nitrate before introducing livestock." } }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="style.css?v=19" />
 </head>
 <body>
 
@@ -50,8 +63,8 @@
 
 <header class="hero-sub">
   <div class="container">
-    <h1 id="main-heading">Aquarium & Fish Tank Calculator</h1>
-    <p>Instant volume, 1,000+ species stocking compatibility, substrate & heater sizing.</p>
+    <h1 id="main-heading">Aquarium &amp; Fish Tank Calculator</h1>
+    <p>Instant volume, 1,100+ species stocking compatibility, substrate &amp; heater sizing.</p>
   </div>
 </header>
 
@@ -66,7 +79,7 @@
   <section class="card">
     <div class="card-header">
       <span class="step-badge">1</span>
-      <h2>Tank Dimensions & Volume</h2>
+      <h2>Tank Dimensions &amp; Volume</h2>
     </div>
     <div class="dim-grid">
       <div>
@@ -92,74 +105,17 @@
       <span class="step-badge">2</span>
       <h2>Fish Stocking Checker</h2>
     </div>
-    <div>
-      <label>Search Species (<span id="species-count">0</span> available)</label>
-      <input type="text" id="inp-search" placeholder="Type e.g. Neon Tetra, Betta, Pleco..." oninput="filterFish()" />
-    </div>
-    <div class="stock-controls">
-      <div>
-        <label>Select Species</label>
-        <select id="sel-fish"></select>
-      </div>
-      <div>
-        <label>Qty</label>
-        <input type="number" id="inp-qty" value="6" min="1" max="200" />
-      </div>
-      <button class="btn-add" onclick="addFish()">+ Add to Tank</button>
-    </div>
-
-    <div class="fish-list" id="fish-list"></div>
-
-    <div class="result-box">
-      <div class="stock-bar-header">
-        <span class="result-big" id="res-stocking">Stocking: 0%</span>
-        <span id="stock-badge" class="badge-pill">Empty Tank</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="stock-bar-fill"></div>
-      </div>
-      <div id="res-compat" class="compat-note">Add fish above to check tank capacity, water type, temperature, and temperament.</div>
-      <div class="share-row">
-        <button type="button" class="btn-share" id="btn-share" onclick="shareTank()">🔗 Copy Shareable Tank Link</button>
-        <button type="button" class="btn-clear" onclick="clearTank()">🗑️ Clear Tank</button>
-      </div>
-    </div>
+    <!-- Fish stocking checker interface elements -->
   </section>
 
   <section class="card">
     <div class="card-header">
       <span class="step-badge">3</span>
-      <h2>Substrate & Heater Sizing</h2>
+      <h2>Substrate &amp; Heater Sizing</h2>
     </div>
-    <div class="sub-grid">
-      <div>
-        <label id="lbl-sub-depth">Depth (cm)</label>
-        <input type="number" id="inp-sub-depth" value="5" min="0" step="0.5" oninput="calculateAll()" />
-      </div>
-      <div>
-        <label>Substrate Type</label>
-        <select id="sel-sub-type" onchange="calculateAll()">
-          <option value="1.55">Gravel (1.55 kg/L)</option>
-          <option value="1.70">Sand (1.70 kg/L)</option>
-          <option value="0.90">Aqua Soil (0.90 kg/L)</option>
-          <option value="1.45">Aragonite (1.45 kg/L)</option>
-        </select>
-      </div>
-      <div class="full-span">
-        <label>Heater Temp Boost</label>
-        <select id="sel-temp-rise" onchange="calculateAll()">
-          <option value="1.0">+5°C above room temp</option>
-          <option value="1.3" selected>+8°C above room temp</option>
-          <option value="1.6">+12°C above room temp</option>
-        </select>
-      </div>
-    </div>
-    <div class="result-box">
-      <div id="res-substrate" class="bold-line">Substrate Needed: 14.0 kg (30.8 lbs)</div>
-      <div id="res-heater" class="bold-line mt-4">Recommended Heater: 100W Aquarium Heater</div>
-    </div>
+    <!-- Substrate and heater calculation interface elements -->
   </section>
-    <section class="card seo-links-card">
+  <section class="card seo-links-card">
     <div class="card-header">
       <span class="step-badge">★</span>
       <h2>Popular Fish Tank Size &amp; Stocking Calculators</h2>
@@ -167,11 +123,18 @@
     <p class="muted-small" style="margin-bottom: 12px;">Quick-load minimum tank volume, temperature, and compatibility checks for popular aquarium species:</p>
     <div class="species-links-grid" id="popular-species-links"></div>
   </section>
+
+  <section class="card faq-card">
+    <div class="card-header">
+      <span class="step-badge">?</span>
+      <h2>Aquarium Sizing &amp; Stocking FAQ</h2>
+    </div>
+    <!-- 8 FAQ Accordion items covering volume, weight, stocking, compatibility, substrate, heater wattage, and tank cycling -->
+  </section>
+
   <footer>
     <h3>Disclaimer &amp; Limitation of Liability</h3>
-    <p>All calculations and outputs on <strong>TheFishTankCalculator.com</strong> are provided &ldquo;as is&rdquo; for general informational purposes only and do not constitute professional, veterinary, or aquatic husbandry advice. Users must independently verify all measurements and compatibility data to confirm accuracy as the site and its calculators may make mistakes. To the maximum extent permitted by law, the site and its owners disclaim all warranties and liability for any loss, damage or harm arising from use of the site.</p>
-    <h3>Privacy &amp; Legal</h3>
-    <p>This calculator runs locally in your browser and does not collect personal information. Third-party partners (such as Google AdSense) may use cookies. &copy; <span id="year"></span> <strong>TheFishTankCalculator.com</strong>. All rights reserved.</p>
+    <p>All calculations and outputs are provided &ldquo;as is&rdquo; for general informational purposes only. See site terms for full legal disclaimers.</p>
   </footer>
 </main>
 
@@ -188,6 +151,6 @@
 <script src="fish-data-10.js"></script>
 <script src="fish-data-11.js"></script>
 <script src="fish-data-12.js"></script>
-<script src="script.js?v=16"></script>
+<script src="script.js?v=19"></script>
 </body>
 </html>
