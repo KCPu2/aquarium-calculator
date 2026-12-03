@@ -57,43 +57,43 @@ function triggerPulse() {
   bar.classList.add("pulse-active");
 }
 
-function shareTank() {
-  let l = parseFloat(document.getElementById("inp-length").value) || 60;
-  let w = parseFloat(document.getElementById("inp-width").value) || 30;
-  let h = parseFloat(document.getElementById("inp-height").value) || 35;
-  if (unit === "imperial") {
-    l = Math.round(l * 2.54);
-    w = Math.round(w * 2.54);
-    h = Math.round(h * 2.54);
-  }
-  const params = new URLSearchParams();
-  params.set("l", l);
-  params.set("w", w);
-  params.set("h", h);
+function renderPopularLinks() {
+  const container = document.getElementById("popular-species-links");
+  if (!container || FISH_DB.length === 0) return;
 
-  if (stockedFish.length === 1) {
-    params.set("fish", stockedFish[0].id);
-    params.set("qty", stockedFish[0].qty);
-  } else if (stockedFish.length > 1) {
-    const stockList = stockedFish.map(f => `${f.id}:${f.qty}`).join(",");
-    params.set("stock", stockList);
-  }
+  const topIds = [
+    "neon-tetra", "cardinal-tetra", "betta", "guppy", "platy", "molly", "swordtail",
+    "zebra-danio", "harlequin-rasbora", "chili-rasbora", "white-cloud-mountain-minnow",
+    "cherry-barb", "tiger-barb", "rummy-nose-tetra", "black-skirt-tetra", "ember-tetra",
+    "corydoras-panda", "bronze-corydoras", "peppered-corydoras", "pygmy-corydoras",
+    "bristlenose-pleco", "common-pleco", "otocinclus", "kuhli-loach", "clown-loach",
+    "angelfish", "discus", "german-blue-ram", "oscar", "convict-cichlid", "kribensis",
+    "dwarf-gourami", "pearl-gourami", "honey-gourami", "common-goldfish", "fancy-goldfish",
+    "cherry-shrimp", "amano-shrimp", "nerite-snail", "mystery-snail", "axolotl",
+    "ocellaris-clownfish", "royal-gramma", "firefish-goby", "yellow-tang", "blue-tang",
+    "cleaner-shrimp", "banggai-cardinalfish"
+  ];
 
-  const shareUrl = `${window.location.origin}/?${params.toString()}`;
-  const btn = document.getElementById("btn-share");
+  const picked = [];
+  topIds.forEach(id => {
+    const found = FISH_DB.find(f => f.id === id);
+    if (found) picked.push(found);
+  });
 
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(shareUrl).then(() => {
-      btn.textContent = "✅ Tank Setup Link Copied!";
-      setTimeout(() => { btn.textContent = "🔗 Copy Shareable Tank Link"; }, 2500);
+  if (picked.length < 24) {
+    FISH_DB.slice(0, 48).forEach(f => {
+      if (!picked.some(p => p.id === f.id) && picked.length < 48) picked.push(f);
     });
-  } else {
-    prompt("Copy your tank link:", shareUrl);
   }
+
+  container.innerHTML = picked.map(f =>
+    `<a class="species-pill" href="?fish=${f.id}">${f.name} Tank Size</a>`
+  ).join("");
 }
 
 function initFromURL() {
   populateDropdown();
+  renderPopularLinks();
   const params = new URLSearchParams(window.location.search);
   if (params.has("l")) document.getElementById("inp-length").value = params.get("l");
   if (params.has("w")) document.getElementById("inp-width").value = params.get("w");
@@ -119,7 +119,6 @@ function initFromURL() {
   renderFishList();
   calculateAll();
 }
-
 function setUnit(newUnit) {
   if (unit === newUnit) return;
   const lenEl = document.getElementById("inp-length");
@@ -153,6 +152,7 @@ function setUnit(newUnit) {
   unit = newUnit;
   calculateAll();
 }
+
 function addFish() {
   const id = document.getElementById("sel-fish").value;
   const qty = parseInt(document.getElementById("inp-qty").value) || 1;
@@ -196,6 +196,41 @@ function renderFishList() {
     `;
     list.appendChild(div);
   });
+}
+
+function shareTank() {
+  let l = parseFloat(document.getElementById("inp-length").value) || 60;
+  let w = parseFloat(document.getElementById("inp-width").value) || 30;
+  let h = parseFloat(document.getElementById("inp-height").value) || 35;
+  if (unit === "imperial") {
+    l = Math.round(l * 2.54);
+    w = Math.round(w * 2.54);
+    h = Math.round(h * 2.54);
+  }
+  const params = new URLSearchParams();
+  params.set("l", l);
+  params.set("w", w);
+  params.set("h", h);
+
+  if (stockedFish.length === 1) {
+    params.set("fish", stockedFish[0].id);
+    params.set("qty", stockedFish[0].qty);
+  } else if (stockedFish.length > 1) {
+    const stockList = stockedFish.map(f => `${f.id}:${f.qty}`).join(",");
+    params.set("stock", stockList);
+  }
+
+  const shareUrl = `${window.location.origin}/?${params.toString()}`;
+  const btn = document.getElementById("btn-share");
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      btn.textContent = "✅ Tank Setup Link Copied!";
+      setTimeout(() => { btn.textContent = "🔗 Copy Shareable Tank Link"; }, 2500);
+    });
+  } else {
+    prompt("Copy your tank link:", shareUrl);
+  }
 }
 
 function calculateAll() {
