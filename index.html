@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title id="page-title">Aquarium Calculator: Tank Volume, Fish Stocking, Substrate & Heater</title>
   <meta name="description" content="Free, instant aquarium calculator for 1,000+ freshwater and saltwater species. Calculate tank volume, fish stocking compatibility, substrate weight, and heater wattage." />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
 
 <header class="hero-header">
   <div class="container">
     <div class="logo-wrap">
-      <!-- 100% Original Royalty-Free Custom SVG Logo -->
-      <svg class="site-logo" viewBox="0 0 64 64" width="54" height="54" fill="none" xmlns="http://w3.org" aria-label="Aquarium Calculator Logo">
+      <svg class="site-logo" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org" aria-label="Aquarium Calculator Logo">
         <rect x="4" y="10" width="56" height="44" rx="10" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8" stroke-width="3"/>
         <path d="M6 22C16 18 26 26 36 22C46 18 52 24 58 21V44C58 48.4 54.4 52 50 52H14C9.6 52 6 48.4 6 44V22Z" fill="#0284c7" fill-opacity="0.35"/>
         <path d="M43 34C38 28 28 28 22 34C28 40 38 40 43 34Z" fill="#38bdf8"/>
@@ -24,33 +23,32 @@
       </svg>
       <div>
         <h1 id="main-heading">Aquarium & Fish Tank Calculator</h1>
-        <p>Instant tank volume, 1,000+ species stocking checker, substrate & heater sizing.</p>
+        <p>Instant volume, 1,000+ species stocking, substrate & heater tool.</p>
       </div>
     </div>
 
     <div class="unit-toggle">
-      <button id="btn-metric" class="active" onclick="setUnit('metric')">Metric (cm / L / kg)</button>
-      <button id="btn-imperial" onclick="setUnit('imperial')">Imperial (in / Gal / lb)</button>
+      <button id="btn-metric" class="active" onclick="setUnit('metric')">Metric (cm / L)</button>
+      <button id="btn-imperial" onclick="setUnit('imperial')">Imperial (in / Gal)</button>
     </div>
   </div>
 </header>
 
-<main class="container main-content">
+<main class="container">
   <div class="ad-slot" id="ad-top">Advertisement Space</div>
 
-  <!-- 1. TANK VOLUME -->
   <section class="card">
     <div class="card-header">
       <span class="step-badge">1</span>
-      <h2>Tank Dimensions & Water Volume</h2>
+      <h2>Tank Dimensions & Volume</h2>
     </div>
-    <div class="grid">
+    <div class="dim-grid">
       <div>
         <label id="lbl-length">Length (cm)</label>
         <input type="number" id="inp-length" value="60" min="1" oninput="calculateAll()" />
       </div>
       <div>
-        <label id="lbl-width">Width / Depth (cm)</label>
+        <label id="lbl-width">Width (cm)</label>
         <input type="number" id="inp-width" value="30" min="1" oninput="calculateAll()" />
       </div>
       <div>
@@ -64,69 +62,62 @@
     </div>
   </section>
 
-  <!-- 2. FISH STOCKING -->
   <section class="card">
     <div class="card-header">
       <span class="step-badge">2</span>
-      <h2>Fish Stocking & Compatibility Checker</h2>
+      <h2>Fish Stocking Checker</h2>
     </div>
-
-    <div class="search-wrap">
-      <label>Quick Filter Species (e.g. "Tetra", "Pleco", "Goldfish", "Saltwater")</label>
-      <input type="text" id="inp-search" placeholder="Type to search 1,000+ fish, shrimp, snails..." oninput="filterFish()" />
+    <div>
+      <label>Search Species (<span id="species-count">0</span> available)</label>
+      <input type="text" id="inp-search" placeholder="Type e.g. Neon Tetra, Betta, Pleco..." oninput="filterFish()" />
     </div>
-
-    <div class="grid stock-grid">
+    <div class="stock-controls">
       <div>
-        <label>Select Species (<span id="species-count">0</span> available)</label>
+        <label>Select Species</label>
         <select id="sel-fish"></select>
       </div>
       <div>
-        <label>Quantity</label>
+        <label>Qty</label>
         <input type="number" id="inp-qty" value="6" min="1" max="200" />
       </div>
-      <div>
-        <button class="btn-add" onclick="addFish()">+ Add to Tank</button>
-      </div>
+      <button class="btn-add" onclick="addFish()">+ Add to Tank</button>
     </div>
 
     <div class="fish-list" id="fish-list"></div>
 
-    <!-- ANIMATED PULSATING STOCKING BAR -->
     <div class="result-box">
       <div class="stock-bar-header">
-        <span class="result-big" id="res-stocking">Stocking Level: 0% (Empty Tank)</span>
-        <span id="stock-badge" class="badge-pill badge-empty">0% Capacity</span>
+        <span class="result-big" id="res-stocking">Stocking: 0%</span>
+        <span id="stock-badge" class="badge-pill">Empty Tank</span>
       </div>
-      <div class="progress-track" aria-label="Tank stocking capacity bar">
-        <div class="progress-fill" id="stock-bar-fill" style="width: 0%;"></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="stock-bar-fill"></div>
       </div>
       <div id="res-compat" class="compat-note">Add fish above to check tank capacity, water type, temperature, and temperament.</div>
     </div>
   </section>
 
-  <!-- 3. SUBSTRATE & HEATER -->
   <section class="card">
     <div class="card-header">
       <span class="step-badge">3</span>
-      <h2>Substrate Weight & Heater Wattage</h2>
+      <h2>Substrate & Heater Sizing</h2>
     </div>
-    <div class="grid">
+    <div class="sub-grid">
       <div>
-        <label id="lbl-sub-depth">Substrate Depth (cm)</label>
+        <label id="lbl-sub-depth">Depth (cm)</label>
         <input type="number" id="inp-sub-depth" value="5" min="0" step="0.5" oninput="calculateAll()" />
       </div>
       <div>
         <label>Substrate Type</label>
         <select id="sel-sub-type" onchange="calculateAll()">
-          <option value="1.55">Aquarium Gravel (1.55 kg/L)</option>
-          <option value="1.70">Aquarium Sand (1.70 kg/L)</option>
-          <option value="0.90">Planted Aqua Soil (0.90 kg/L)</option>
-          <option value="1.45">Crushed Coral / Aragonite (1.45 kg/L)</option>
+          <option value="1.55">Gravel (1.55 kg/L)</option>
+          <option value="1.70">Sand (1.70 kg/L)</option>
+          <option value="0.90">Aqua Soil (0.90 kg/L)</option>
+          <option value="1.45">Aragonite (1.45 kg/L)</option>
         </select>
       </div>
-      <div>
-        <label>Temp Boost Needed</label>
+      <div class="full-span">
+        <label>Heater Temp Boost</label>
         <select id="sel-temp-rise" onchange="calculateAll()">
           <option value="1.0">+5°C above room temp</option>
           <option value="1.3" selected>+8°C above room temp</option>
@@ -167,6 +158,6 @@
 <script src="fish-data-10.js"></script>
 <script src="fish-data-11.js"></script>
 <script src="fish-data-12.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
