@@ -1,0 +1,40 @@
+name: Generate Sitemap
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+
+jobs:
+  build-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build sitemap.xml from fish-data files
+        run: |
+          node -e '
+            const fs = require("fs");
+            const domain = "https://aquarium-calculator-brh.pages.dev/";
+            global.window = { RAW_SPECIES: [] };
+            for (let i = 1; i <= 12; i++) {
+              if (fs.existsSync(`fish-data-${i}.js`)) {
+                eval(fs.readFileSync(`fish-data-${i}.js`, "utf8"));
+              }
+            }
+            const urls = [`  <url><loc>${domain}/</loc><priority>1.0</priority></url>`];
+            const seen = new Set();
+            window.RAW_SPECIES.forEach(s => {
+              if (!seen.has(s[0])) {
+                seen.add(s[0]);
+                urls.push(`  <url><loc>${domain}/?fish=${s[0]}</loc><priority>0.8</priority></url>`);
+              }
+            });
+            const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://sitemaps.org">\n${urls.join("\n")}\n</urlset>`;
+            fs.writeFileSync("sitemap.xml", xml);
+          '
+      - name: Commit sitemap.xml
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add sitemap.xml
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update sitemap.xml" && git push)
