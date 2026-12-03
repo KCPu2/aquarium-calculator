@@ -1,32 +1,48 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const FISH_DB = [
-  { id: "neon-tetra", name: "Neon Tetra", sizeCm: 4, minLitres: 40, tempMin: 21, tempMax: 26, schoolMin: 6, temperament: "Peaceful" },
-  { id: "betta", name: "Betta (Siamese Fighting Fish)", sizeCm: 6.5, minLitres: 20, tempMin: 24, tempMax: 28, schoolMin: 1, temperament: "Semi-Aggressive" },
-  { id: "guppy", name: "Guppy", sizeCm: 5, minLitres: 40, tempMin: 22, tempMax: 28, schoolMin: 3, temperament: "Peaceful" },
-  { id: "corydoras", name: "Corydoras Catfish", sizeCm: 6, minLitres: 60, tempMin: 22, tempMax: 26, schoolMin: 6, temperament: "Peaceful" },
-  { id: "cherry-shrimp", name: "Cherry Shrimp", sizeCm: 2.5, minLitres: 15, tempMin: 18, tempMax: 26, schoolMin: 5, temperament: "Peaceful" },
-  { id: "harlequin-rasbora", name: "Harlequin Rasbora", sizeCm: 4.5, minLitres: 40, tempMin: 22, tempMax: 27, schoolMin: 6, temperament: "Peaceful" },
-  { id: "platy", name: "Platy", sizeCm: 6, minLitres: 40, tempMin: 20, tempMax: 26, schoolMin: 3, temperament: "Peaceful" },
-  { id: "bristlenose-pleco", name: "Bristlenose Pleco", sizeCm: 13, minLitres: 95, tempMin: 22, tempMax: 27, schoolMin: 1, temperament: "Peaceful" },
-  { id: "angelfish", name: "Freshwater Angelfish", sizeCm: 15, minLitres: 150, tempMin: 24, tempMax: 29, schoolMin: 1, temperament: "Semi-Aggressive" },
-  { id: "fancy-goldfish", name: "Fancy Goldfish", sizeCm: 20, minLitres: 115, tempMin: 18, tempMax: 23, schoolMin: 1, temperament: "Peaceful (Coldwater)" },
-  { id: "zebra-danio", name: "Zebra Danio", sizeCm: 5, minLitres: 40, tempMin: 18, tempMax: 24, schoolMin: 6, temperament: "Peaceful" },
-  { id: "dwarf-gourami", name: "Dwarf Gourami", sizeCm: 8.5, minLitres: 60, tempMin: 24, tempMax: 28, schoolMin: 1, temperament: "Peaceful" }
-];
+const FISH_DB = (window.RAW_SPECIES || []).map(s => ({
+  id: s[0],
+  name: s[1],
+  category: s[2],
+  water: s[3],
+  sizeCm: s[4],
+  minLitres: s[5],
+  tempMin: s[6],
+  tempMax: s[7],
+  schoolMin: s[8],
+  temperament: s[9]
+}));
 
 let unit = "metric";
 let stockedFish = [];
 
-const selFish = document.getElementById("sel-fish");
-FISH_DB.forEach(f => {
-  const opt = document.createElement("option");
-  opt.value = f.id;
-  opt.textContent = `${f.name} (Adult: ${f.sizeCm}cm | Min: ${f.minLitres}L)`;
-  selFish.appendChild(opt);
-});
+function populateDropdown(filterText = "") {
+  const selFish = document.getElementById("sel-fish");
+  const term = filterText.toLowerCase().trim();
+  selFish.innerHTML = "";
+
+  const filtered = FISH_DB.filter(f =>
+    f.name.toLowerCase().includes(term) ||
+    f.category.toLowerCase().includes(term) ||
+    f.water.toLowerCase().includes(term)
+  );
+
+  document.getElementById("species-count").textContent = filtered.length;
+
+  filtered.forEach(f => {
+    const opt = document.createElement("option");
+    opt.value = f.id;
+    opt.textContent = `[${f.water}] ${f.name} (Adult: ${f.sizeCm}cm | Min: ${f.minLitres}L)`;
+    selFish.appendChild(opt);
+  });
+}
+
+function filterFish() {
+  populateDropdown(document.getElementById("inp-search").value);
+}
 
 function initFromURL() {
+  populateDropdown();
   const params = new URLSearchParams(window.location.search);
   if (params.has("l")) document.getElementById("inp-length").value = params.get("l");
   if (params.has("w")) document.getElementById("inp-width").value = params.get("w");
@@ -108,7 +124,7 @@ function renderFishList() {
     const div = document.createElement("div");
     div.className = "fish-item";
     div.innerHTML = `
-      <span><strong>${f.qty}x ${f.name}</strong> (${f.tempMin}–${f.tempMax}°C, ${f.temperament})</span>
+      <span><strong>${f.qty}x ${f.name}</strong> [${f.water}] (${f.tempMin}–${f.tempMax}°C, ${f.temperament})</span>
       <button class="btn-remove" onclick="removeFish('${f.id}')">Remove</button>
     `;
     list.appendChild(div);
@@ -140,27 +156,32 @@ function calculateAll() {
 
   if (stockedFish.length === 0 || litres <= 0) {
     document.getElementById("res-stocking").innerHTML = `Stocking Level: 0% (Empty Tank)`;
-    document.getElementById("res-compat").textContent = "Add fish above to check tank capacity, temperature, and temperament.";
+    document.getElementById("res-compat").textContent = "Add fish above to check tank capacity, water type, temperature, and temperament.";
   } else {
     let totalBioloadLitres = 0;
     let warnings = [];
     let minTempOverlap = 0;
     let maxTempOverlap = 100;
+    const waterTypes = new Set();
 
     stockedFish.forEach(f => {
-      const bodyFactor = f.sizeCm > 10 ? 4.5 : 2.5;
+      waterTypes.add(f.water);
+      const bodyFactor = f.water === "Saltwater" ? 4.5 : (f.sizeCm > 10 ? 4.5 : 2.5);
       totalBioloadLitres += (f.sizeCm * bodyFactor * f.qty);
 
       if (litres < f.minLitres) {
         warnings.push(`⚠️ Tank is smaller than the ${f.minLitres}L minimum recommended for ${f.name}.`);
       }
       if (f.qty < f.schoolMin) {
-        warnings.push(`⚠️ ${f.name} is a schooling fish (keep at least ${f.schoolMin}).`);
+        warnings.push(`⚠️ ${f.name} is a social species (recommended group: ${f.schoolMin}+).`);
       }
       minTempOverlap = Math.max(minTempOverlap, f.tempMin);
       maxTempOverlap = Math.min(maxTempOverlap, f.tempMax);
     });
 
+    if (waterTypes.size > 1) {
+      warnings.unshift(`🚨 Water type mismatch! You cannot mix ${Array.from(waterTypes).join(" and ")} species in the same tank.`);
+    }
     if (minTempOverlap > maxTempOverlap) {
       warnings.push(`🌡️ Temperature mismatch! Selected species require incompatible water temperatures.`);
     }
@@ -175,7 +196,7 @@ function calculateAll() {
       `Stocking Level: <span class="${statusClass}">${pct}% (${statusLabel})</span>`;
 
     const tempNote = minTempOverlap <= maxTempOverlap
-      ? `✅ Ideal shared water temp: <strong>${minTempOverlap}°C – ${maxTempOverlap}°C</strong>.`
+      ? `✅ Ideal shared water temp: <strong>${minTempOverlap}°C – ${maxTempOverlap}°C</strong> (${Array.from(waterTypes).join("/")}).`
       : "";
 
     document.getElementById("res-compat").innerHTML =
