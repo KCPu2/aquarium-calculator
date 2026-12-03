@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Aquarium Calculator: Tank Volume, Fish Stocking, Substrate & Heater</title>
+  <meta name="description" content="Free, instant aquarium calculator. Calculate fish tank volume in litres or gallons, check fish stocking compatibility, substrate weight, and heater wattage." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1 id="main-heading">Aquarium & Fish Tank Calculator</h1>
+    <p>Instant volume, stocking compatibility, substrate weight, and heater sizing.</p>
+    <div class="unit-toggle">
+      <button id="btn-metric" class="active" onclick="setUnit('metric')">Metric (cm / L / kg)</button>
+      <button id="btn-imperial" onclick="setUnit('imperial')">Imperial (in / Gal / lb)</button>
+    </div>
+  </header>
+
+  <div class="ad-slot" id="ad-top">Advertisement Space</div>
+
+  <section class="card">
+    <h2>1. Tank Dimensions & Water Volume</h2>
+    <div class="grid">
+      <div>
+        <label id="lbl-length">Length (cm)</label>
+        <input type="number" id="inp-length" value="60" min="1" oninput="calculateAll()" />
+      </div>
+      <div>
+        <label id="lbl-width">Width / Depth (cm)</label>
+        <input type="number" id="inp-width" value="30" min="1" oninput="calculateAll()" />
+      </div>
+      <div>
+        <label id="lbl-height">Height (cm)</label>
+        <input type="number" id="inp-height" value="35" min="1" oninput="calculateAll()" />
+      </div>
+    </div>
+    <div class="result-box">
+      <div class="result-big" id="res-volume">63.0 Litres (16.6 US Gallons)</div>
+      <div id="res-water-weight" class="muted-small">Estimated water weight: 63 kg (139 lbs)</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Fish Stocking & Compatibility Checker</h2>
+    <div class="grid stock-grid">
+      <div>
+        <label>Select Species</label>
+        <select id="sel-fish"></select>
+      </div>
+      <div>
+        <label>Quantity</label>
+        <input type="number" id="inp-qty" value="6" min="1" max="100" />
+      </div>
+      <div>
+        <button class="btn-add" onclick="addFish()">+ Add Fish</button>
+      </div>
+    </div>
+    <div class="fish-list" id="fish-list"></div>
+    <div class="result-box">
+      <div class="result-big" id="res-stocking">Stocking Level: 0% (Empty Tank)</div>
+      <div id="res-compat" class="compat-note">Add fish above to check tank capacity, temperature, and temperament.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Substrate Weight & Heater Wattage</h2>
+    <div class="grid">
+      <div>
+        <label id="lbl-sub-depth">Substrate Depth (cm)</label>
+        <input type="number" id="inp-sub-depth" value="5" min="0" step="0.5" oninput="calculateAll()" />
+      </div>
+      <div>
+        <label>Substrate Type</label>
+        <select id="sel-sub-type" onchange="calculateAll()">
+          <option value="1.55">Aquarium Gravel (1.55 kg/L)</option>
+          <option value="1.70">Aquarium Sand (1.70 kg/L)</option>
+          <option value="0.90">Planted Aqua Soil (0.90 kg/L)</option>
+        </select>
+      </div>
+      <div>
+        <label>Temp Boost Needed</label>
+        <select id="sel-temp-rise" onchange="calculateAll()">
+          <option value="1.0">+5°C above room temp</option>
+          <option value="1.3" selected>+8°C above room temp</option>
+          <option value="1.6">+12°C above room temp</option>
+        </select>
+      </div>
+    </div>
+    <div class="result-box">
+      <div id="res-substrate" class="bold-line">Substrate Needed: 14.0 kg (30.8 lbs)</div>
+      <div id="res-heater" class="bold-line mt-4">Recommended Heater: 100W Aquarium Heater</div>
+    </div>
+  </section>
+
+  <footer>
+    <h3>Disclaimer & Responsible Fishkeeping</h3>
+    <p>The calculations provided on this website are estimates intended for educational and planning purposes only. Biological filtration capacity, tank shape, plant density, and individual fish behavior all impact actual aquarium stocking limits. Always cycle your aquarium before adding livestock.</p>
+    <h3>Data Sources & References</h3>
+    <ul>
+      <li><strong>Species Data:</strong> Compiled from public scientific records via <a href="https://fishbase.se" target="_blank" rel="noopener">FishBase</a> and standard husbandry guidelines (<a href="https://seriouslyfish.com" target="_blank" rel="noopener">Seriously Fish</a>).</li>
+      <li><strong>Volume & Substrate Formulas:</strong> Standard geometric volume calculations (Length &times; Width &times; Height) and average dry bulk densities for silica sand, inert river gravel, and baked clay aqua soils.</li>
+    </ul>
+    <h3>Privacy & Legal</h3>
+    <p>This tool runs locally in your browser and does not collect personal data. Third-party advertising partners (such as Google AdSense) may use cookies to serve relevant ads. &copy; <span id="year"></span> Aquarium Calculator. All rights reserved.</p>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
