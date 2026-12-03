@@ -70,16 +70,21 @@ function shareTank() {
   params.set("l", l);
   params.set("w", w);
   params.set("h", h);
-  if (stockedFish.length > 0) {
+
+  if (stockedFish.length === 1) {
     params.set("fish", stockedFish[0].id);
     params.set("qty", stockedFish[0].qty);
+  } else if (stockedFish.length > 1) {
+    const stockList = stockedFish.map(f => `${f.id}:${f.qty}`).join(",");
+    params.set("stock", stockList);
   }
+
   const shareUrl = `${window.location.origin}/?${params.toString()}`;
   const btn = document.getElementById("btn-share");
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(shareUrl).then(() => {
-      btn.textContent = "✅ Link Copied to Clipboard!";
+      btn.textContent = "✅ Tank Setup Link Copied!";
       setTimeout(() => { btn.textContent = "🔗 Copy Shareable Tank Link"; }, 2500);
     });
   } else {
@@ -94,9 +99,16 @@ function initFromURL() {
   if (params.has("w")) document.getElementById("inp-width").value = params.get("w");
   if (params.has("h")) document.getElementById("inp-height").value = params.get("h");
 
-  if (params.has("fish")) {
+  if (params.has("stock")) {
+    params.get("stock").split(",").forEach(entry => {
+      const [id, qtyStr] = entry.split(":");
+      const fishObj = FISH_DB.find(f => f.id === id);
+      const qty = parseInt(qtyStr, 10) || 1;
+      if (fishObj) stockedFish.push({ ...fishObj, qty });
+    });
+  } else if (params.has("fish")) {
     const fishObj = FISH_DB.find(f => f.id === params.get("fish"));
-    const qty = parseInt(params.get("qty")) || (fishObj ? fishObj.schoolMin : 6);
+    const qty = parseInt(params.get("qty"), 10) || (fishObj ? fishObj.schoolMin : 6);
     if (fishObj) {
       stockedFish.push({ ...fishObj, qty });
       const gal = (fishObj.minLitres * 0.264172).toFixed(0);
