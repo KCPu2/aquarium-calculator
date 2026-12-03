@@ -53,8 +53,19 @@ function initFromURL() {
     const qty = parseInt(params.get("qty")) || (fishObj ? fishObj.schoolMin : 6);
     if (fishObj) {
       stockedFish.push({ ...fishObj, qty });
-      document.getElementById("main-heading").textContent = `${fishObj.name} Tank & Stocking Calculator`;
-      document.getElementById("page-title").textContent = `Can ${qty} ${fishObj.name}s Live in This Tank? | Aquarium Calculator`;
+      const gal = (fishObj.minLitres * 0.264172).toFixed(0);
+      document.getElementById("main-heading").textContent = `${fishObj.name} Tank Size & Stocking Calculator`;
+      document.getElementById("page-title").textContent = `${fishObj.name} Tank Size, Stocking & Care Calculator (${fishObj.minLitres}L / ${gal} Gal)`;
+      
+      const descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta) {
+        descMeta.setAttribute("content", `Calculate tank size and stocking compatibility for ${fishObj.name}. Minimum tank: ${fishObj.minLitres}L (${gal} US Gal), adult size: ${fishObj.sizeCm}cm, temp: ${fishObj.tempMin}-${fishObj.tempMax}°C.`);
+      }
+
+      const linkCanonical = document.createElement("link");
+      linkCanonical.rel = "canonical";
+      linkCanonical.href = `${window.location.origin}/?fish=${fishObj.id}`;
+      document.head.appendChild(linkCanonical);
     }
   }
   renderFishList();
