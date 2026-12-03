@@ -255,16 +255,43 @@ input:focus, select:focus {
   flex-shrink: 0;
 }
 
+/* ADVERTISE HERE BANNER */
 .ad-slot {
   text-align: center;
-  color: #64748b;
-  font-size: 0.72rem;
-  padding: 10px;
-  border: 1px dashed #cbd5e1;
+  padding: 11px 14px;
+  border: 1.5px dashed #bae6fd;
   background: #ffffff;
-  border-radius: 10px;
+  border-radius: 12px;
   margin-bottom: 16px;
+  transition: border-color 0.2s, background 0.2s;
 }
+.ad-slot:hover {
+  border-color: var(--primary);
+  background: #f0f9ff;
+}
+.ad-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.ad-link strong {
+  color: var(--primary-dark);
+}
+.ad-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: #e0f2fe;
+  color: var(--primary-dark);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
 footer {
   margin-top: 28px;
   padding: 20px 0 36px;
