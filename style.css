@@ -64,6 +64,9 @@ header p { color: var(--muted); font-size: 0.95rem; }
   gap: 14px;
 }
 .stock-grid { grid-template-columns: 2fr 1fr 1fr; align-items: end; }
+@media (max-width: 600px) {
+  .stock-grid { grid-template-columns: 1fr; }
+}
 label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--muted); }
 input, select {
   width: 100%;
