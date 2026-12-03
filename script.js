@@ -1,16 +1,16 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const FISH_DB = (window.RAW_SPECIES || []).map(s => ({
-  id: s[0],
-  name: s[1],
-  category: s[2],
-  water: s[3],
-  sizeCm: s[4],
-  minLitres: s[5],
-  tempMin: s[6],
-  tempMax: s[7],
-  schoolMin: s[8],
-  temperament: s[9]
+  id: s.at(0),
+  name: s.at(1),
+  category: s.at(2),
+  water: s.at(3),
+  sizeCm: Number(s.at(4)),
+  minLitres: Number(s.at(5)),
+  tempMin: Number(s.at(6)),
+  tempMax: Number(s.at(7)),
+  schoolMin: Number(s.at(8)),
+  temperament: s.at(9)
 }));
 
 let unit = "metric";
@@ -29,10 +29,18 @@ function populateDropdown(filterText = "") {
 
   document.getElementById("species-count").textContent = filtered.length;
 
+  if (filtered.length === 0) {
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "No matching species found";
+    selFish.appendChild(opt);
+    return;
+  }
+
   filtered.forEach(f => {
     const opt = document.createElement("option");
     opt.value = f.id;
-    opt.textContent = `[${f.water}] ${f.name} (Adult: ${f.sizeCm}cm | Min: ${f.minLitres}L)`;
+    opt.textContent = `[${f.water}] ${f.name} (${f.sizeCm}cm | Min ${f.minLitres}L)`;
     selFish.appendChild(opt);
   });
 }
@@ -62,7 +70,7 @@ function initFromURL() {
     if (fishObj) {
       stockedFish.push({ ...fishObj, qty });
       const gal = (fishObj.minLitres * 0.264172).toFixed(0);
-      document.getElementById("main-heading").textContent = `${fishObj.name} Tank Size & Stocking Calculator`;
+      document.getElementById("main-heading").textContent = `${fishObj.name} Tank & Stocking Calculator`;
       document.getElementById("page-title").textContent = `${fishObj.name} Tank Size & Stocking Calculator (${fishObj.minLitres}L / ${gal} Gal)`;
     }
   }
@@ -82,10 +90,10 @@ function setUnit(newUnit) {
     widEl.value = (parseFloat(widEl.value) / 2.54).toFixed(1);
     heiEl.value = (parseFloat(heiEl.value) / 2.54).toFixed(1);
     subEl.value = (parseFloat(subEl.value) / 2.54).toFixed(1);
-    document.getElementById("lbl-length").textContent = "Length (inches)";
-    document.getElementById("lbl-width").textContent = "Width / Depth (inches)";
-    document.getElementById("lbl-height").textContent = "Height (inches)";
-    document.getElementById("lbl-sub-depth").textContent = "Substrate Depth (inches)";
+    document.getElementById("lbl-length").textContent = "Length (in)";
+    document.getElementById("lbl-width").textContent = "Width (in)";
+    document.getElementById("lbl-height").textContent = "Height (in)";
+    document.getElementById("lbl-sub-depth").textContent = "Depth (in)";
     document.getElementById("btn-imperial").classList.add("active");
     document.getElementById("btn-metric").classList.remove("active");
   } else {
@@ -94,9 +102,9 @@ function setUnit(newUnit) {
     heiEl.value = Math.round(parseFloat(heiEl.value) * 2.54);
     subEl.value = (parseFloat(subEl.value) * 2.54).toFixed(1);
     document.getElementById("lbl-length").textContent = "Length (cm)";
-    document.getElementById("lbl-width").textContent = "Width / Depth (cm)";
+    document.getElementById("lbl-width").textContent = "Width (cm)";
     document.getElementById("lbl-height").textContent = "Height (cm)";
-    document.getElementById("lbl-sub-depth").textContent = "Substrate Depth (cm)";
+    document.getElementById("lbl-sub-depth").textContent = "Depth (cm)";
     document.getElementById("btn-metric").classList.add("active");
     document.getElementById("btn-imperial").classList.remove("active");
   }
@@ -169,11 +177,11 @@ function calculateAll() {
   const badge = document.getElementById("stock-badge");
 
   if (stockedFish.length === 0 || litres <= 0) {
-    document.getElementById("res-stocking").innerHTML = `Stocking Level: 0% (Empty Tank)`;
+    document.getElementById("res-stocking").innerHTML = `Stocking: 0%`;
     document.getElementById("res-compat").textContent = "Add fish above to check tank capacity, water type, temperature, and temperament.";
     barFill.style.width = "0%";
     barFill.className = "progress-fill";
-    badge.textContent = "0% Capacity";
+    badge.textContent = "Empty Tank";
   } else {
     let totalBioloadLitres = 0;
     let warnings = [];
@@ -219,10 +227,10 @@ function calculateAll() {
     }
 
     barFill.style.width = `${Math.min(pct, 100)}%`;
-    badge.textContent = `${pct}% Capacity`;
+    badge.textContent = statusLabel;
 
     document.getElementById("res-stocking").innerHTML =
-      `Stocking Level: <span class="${statusClass}">${pct}% (${statusLabel})</span>`;
+      `Stocking: <span class="${statusClass}">${pct}%</span>`;
 
     const tempNote = minTempOverlap <= maxTempOverlap
       ? `✅ Ideal shared water temp: <strong>${minTempOverlap}°C – ${maxTempOverlap}°C</strong> (${Array.from(waterTypes).join("/")}).`
