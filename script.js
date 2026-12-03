@@ -39,7 +39,7 @@ const FISH_DB = (window.RAW_SPECIES || []).map(s => ({
 let unit = "metric";
 let stockedFish = [];
 
-function populateDropdown(Text = "") {
+function populateDropdown(filterText = "") {
   const selFish = document.getElementById("sel-fish");
   const term = filterText.toLowerCase().trim();
   selFish.innerHTML = "";
