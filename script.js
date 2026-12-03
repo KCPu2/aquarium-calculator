@@ -1,3 +1,30 @@
+/*!
+ * TheFishTankCalculator.com - Proprietary Source Code
+ * Copyright (c) 2026 TheFishTankCalculator.com. All rights reserved.
+ * Digital Signature: TFTC-AU-2026-8841-PROPRIETARY
+ */
+(function () {
+  const allowedHosts = [
+    "thefishtankcalculator.com",
+    "://thefishtankcalculator.com",
+    "localhost",
+    "127.0.0.1"
+  ];
+  const host = window.location.hostname.toLowerCase();
+  const isPreview = host.endsWith(".pages.dev");
+
+  if (host && !allowedHosts.includes(host) && !isPreview) {
+    window.RAW_SPECIES = [];
+    document.addEventListener("DOMContentLoaded", function () {
+      document.body.innerHTML =
+        '<div style="font-family:sans-serif;padding:40px;text-align:center;">' +
+        '<h2>Unauthorized Copy</h2>' +
+        '<p>This calculator is licensed exclusively to <a href="https://thefishtankcalculator.com">TheFishTankCalculator.com</a>.</p>' +
+        '</div>';
+    });
+  }
+})();
+
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const FISH_DB = (window.RAW_SPECIES || []).map(s => ({
