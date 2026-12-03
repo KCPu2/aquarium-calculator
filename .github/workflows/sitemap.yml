@@ -14,7 +14,7 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
-            const domain = "https://aquarium-calculator-brh.pages.dev/";
+            const domain = "https://thefishtankcalculator.com";
             global.window = { RAW_SPECIES: [] };
             for (let i = 1; i <= 12; i++) {
               if (fs.existsSync(`fish-data-${i}.js`)) {
