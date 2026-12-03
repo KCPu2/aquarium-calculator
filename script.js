@@ -57,6 +57,36 @@ function triggerPulse() {
   bar.classList.add("pulse-active");
 }
 
+function shareTank() {
+  let l = parseFloat(document.getElementById("inp-length").value) || 60;
+  let w = parseFloat(document.getElementById("inp-width").value) || 30;
+  let h = parseFloat(document.getElementById("inp-height").value) || 35;
+  if (unit === "imperial") {
+    l = Math.round(l * 2.54);
+    w = Math.round(w * 2.54);
+    h = Math.round(h * 2.54);
+  }
+  const params = new URLSearchParams();
+  params.set("l", l);
+  params.set("w", w);
+  params.set("h", h);
+  if (stockedFish.length > 0) {
+    params.set("fish", stockedFish[0].id);
+    params.set("qty", stockedFish[0].qty);
+  }
+  const shareUrl = `${window.location.origin}/?${params.toString()}`;
+  const btn = document.getElementById("btn-share");
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      btn.textContent = "✅ Link Copied to Clipboard!";
+      setTimeout(() => { btn.textContent = "🔗 Copy Shareable Tank Link"; }, 2500);
+    });
+  } else {
+    prompt("Copy your tank link:", shareUrl);
+  }
+}
+
 function initFromURL() {
   populateDropdown();
   const params = new URLSearchParams(window.location.search);
