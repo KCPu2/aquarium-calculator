@@ -207,3 +207,26 @@ footer a { color: var(--primary-dark); text-decoration: none; }
 .btn-share:hover { background: #e0f2fe; border-color: var(--primary); }
 .btn-clear { color: var(--bad); border-color: #fecaca; }
 .btn-clear:hover { background: #fee2e2; border-color: var(--bad); }
+
+/* POPULAR SPECIES SEO DIRECTORY */
+.species-links-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.species-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  padding: 5px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.species-pill:hover {
+  background: #e0f2fe;
+  border-color: var(--primary);
+}
