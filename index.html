@@ -6,7 +6,7 @@
   <title id="page-title">The Fish Tank Calculator | Tank Volume, Fish Stocking, Substrate & Heater</title>
   <meta name="description" content="TheFishTankCalculator.com — Free, instant aquarium calculator for 1,000+ freshwater and saltwater species. Calculate tank volume, fish stocking compatibility, substrate weight, and heater wattage." />
   <link rel="canonical" href="https://thefishtankcalculator.com" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
 
@@ -76,7 +76,34 @@
       <span class="step-badge">2</span>
       <h2>Fish Stocking Checker</h2>
     </div>
-    <div class="stock-controls">...</div>
+    <div>
+      <label>Search Species (<span id="species-count">0</span> available)</label>
+      <input type="text" id="inp-search" placeholder="Type e.g. Neon Tetra, Betta, Pleco..." oninput="filterFish()" />
+    </div>
+    <div class="stock-controls">
+      <div>
+        <label>Select Species</label>
+        <select id="sel-fish"></select>
+      </div>
+      <div>
+        <label>Qty</label>
+        <input type="number" id="inp-qty" value="6" min="1" max="200" />
+      </div>
+      <button class="btn-add" onclick="addFish()">+ Add to Tank</button>
+    </div>
+
+    <div class="fish-list" id="fish-list"></div>
+
+    <div class="result-box">
+      <div class="stock-bar-header">
+        <span class="result-big" id="res-stocking">Stocking: 0%</span>
+        <span id="stock-badge" class="badge-pill">Empty Tank</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="stock-bar-fill"></div>
+      </div>
+      <div id="res-compat" class="compat-note">Add fish above to check tank capacity, water type, temperature, and temperament.</div>
+    </div>
   </section>
 
   <section class="card">
@@ -84,15 +111,61 @@
       <span class="step-badge">3</span>
       <h2>Substrate & Heater Sizing</h2>
     </div>
-    <div class="sub-grid">...</div>
+    <div class="sub-grid">
+      <div>
+        <label id="lbl-sub-depth">Depth (cm)</label>
+        <input type="number" id="inp-sub-depth" value="5" min="0" step="0.5" oninput="calculateAll()" />
+      </div>
+      <div>
+        <label>Substrate Type</label>
+        <select id="sel-sub-type" onchange="calculateAll()">
+          <option value="1.55">Gravel (1.55 kg/L)</option>
+          <option value="1.70">Sand (1.70 kg/L)</option>
+          <option value="0.90">Aqua Soil (0.90 kg/L)</option>
+          <option value="1.45">Aragonite (1.45 kg/L)</option>
+        </select>
+      </div>
+      <div class="full-span">
+        <label>Heater Temp Boost</label>
+        <select id="sel-temp-rise" onchange="calculateAll()">
+          <option value="1.0">+5°C above room temp</option>
+          <option value="1.3" selected>+8°C above room temp</option>
+          <option value="1.6">+12°C above room temp</option>
+        </select>
+      </div>
+    </div>
+    <div class="result-box">
+      <div id="res-substrate" class="bold-line">Substrate Needed: 14.0 kg (30.8 lbs)</div>
+      <div id="res-heater" class="bold-line mt-4">Recommended Heater: 100W Aquarium Heater</div>
+    </div>
   </section>
-
   <footer>
     <h3>Disclaimer & Limitation of Liability</h3>
-    <p>All calculations on <strong>TheFishTankCalculator.com</strong> are general informational estimates.</p>
+    <p>All calculations and species data on <strong>TheFishTankCalculator.com</strong> are for general informational use only and must be independently verified. The site and its owners accept no liability for any loss, equipment failure, or harm to aquatic life.</p>
+    <h3>Data Sources & Scientific References</h3>
+    <ul>
+      <li><strong>Taxonomy & Max Lengths:</strong> <a href="https://fishbase.se" target="_blank" rel="noopener">FishBase</a> and <a href="https://marinespecies.org" target="_blank" rel="noopener">WoRMS</a>.</li>
+      <li><strong>Husbandry Parameters:</strong> Ichthyological literature and aquarium guidelines.</li>
+      <li><strong>Volume Formulas:</strong> Standard geometric calculations and substrate bulk densities.</li>
+    </ul>
+    <h3>Privacy & Legal</h3>
+    <p>This tool runs locally in your browser. Ad partners may use cookies. &copy; <span id="year"></span> <strong>TheFishTankCalculator.com</strong>. All rights reserved.</p>
   </footer>
 </main>
 
-<script src="script.js?v=8"></script>
+<script>window.RAW_SPECIES = [];</script>
+<script src="fish-data-1.js"></script>
+<script src="fish-data-2.js"></script>
+<script src="fish-data-3.js"></script>
+<script src="fish-data-4.js"></script>
+<script src="fish-data-5.js"></script>
+<script src="fish-data-6.js"></script>
+<script src="fish-data-7.js"></script>
+<script src="fish-data-8.js"></script>
+<script src="fish-data-9.js"></script>
+<script src="fish-data-10.js"></script>
+<script src="fish-data-11.js"></script>
+<script src="fish-data-12.js"></script>
+<script src="script.js?v=12"></script>
 </body>
 </html>
