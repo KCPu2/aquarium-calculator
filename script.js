@@ -41,6 +41,14 @@ function filterFish() {
   populateDropdown(document.getElementById("inp-search").value);
 }
 
+function triggerPulse() {
+  const bar = document.getElementById("stock-bar-fill");
+  if (!bar) return;
+  bar.classList.remove("pulse-active");
+  void bar.offsetWidth;
+  bar.classList.add("pulse-active");
+}
+
 function initFromURL() {
   populateDropdown();
   const params = new URLSearchParams(window.location.search);
@@ -55,17 +63,7 @@ function initFromURL() {
       stockedFish.push({ ...fishObj, qty });
       const gal = (fishObj.minLitres * 0.264172).toFixed(0);
       document.getElementById("main-heading").textContent = `${fishObj.name} Tank Size & Stocking Calculator`;
-      document.getElementById("page-title").textContent = `${fishObj.name} Tank Size, Stocking & Care Calculator (${fishObj.minLitres}L / ${gal} Gal)`;
-      
-      const descMeta = document.querySelector('meta[name="description"]');
-      if (descMeta) {
-        descMeta.setAttribute("content", `Calculate tank size and stocking compatibility for ${fishObj.name}. Minimum tank: ${fishObj.minLitres}L (${gal} US Gal), adult size: ${fishObj.sizeCm}cm, temp: ${fishObj.tempMin}-${fishObj.tempMax}°C.`);
-      }
-
-      const linkCanonical = document.createElement("link");
-      linkCanonical.rel = "canonical";
-      linkCanonical.href = `${window.location.origin}/?fish=${fishObj.id}`;
-      document.head.appendChild(linkCanonical);
+      document.getElementById("page-title").textContent = `${fishObj.name} Tank Size & Stocking Calculator (${fishObj.minLitres}L / ${gal} Gal)`;
     }
   }
   renderFishList();
@@ -120,12 +118,14 @@ function addFish() {
   }
   renderFishList();
   calculateAll();
+  triggerPulse();
 }
 
 function removeFish(id) {
   stockedFish = stockedFish.filter(f => f.id !== id);
   renderFishList();
   calculateAll();
+  triggerPulse();
 }
 
 function renderFishList() {
@@ -165,9 +165,15 @@ function calculateAll() {
   document.getElementById("res-water-weight").textContent =
     `Estimated water weight: ${Math.round(waterKg)} kg (${Math.round(waterLbs)} lbs)`;
 
+  const barFill = document.getElementById("stock-bar-fill");
+  const badge = document.getElementById("stock-badge");
+
   if (stockedFish.length === 0 || litres <= 0) {
     document.getElementById("res-stocking").innerHTML = `Stocking Level: 0% (Empty Tank)`;
     document.getElementById("res-compat").textContent = "Add fish above to check tank capacity, water type, temperature, and temperament.";
+    barFill.style.width = "0%";
+    barFill.className = "progress-fill";
+    badge.textContent = "0% Capacity";
   } else {
     let totalBioloadLitres = 0;
     let warnings = [];
@@ -200,8 +206,20 @@ function calculateAll() {
     const pct = Math.round((totalBioloadLitres / litres) * 100);
     let statusClass = "status-good";
     let statusLabel = "Well Stocked";
-    if (pct > 100) { statusClass = "status-bad"; statusLabel = "Overstocked"; }
-    else if (pct > 85) { statusClass = "status-warn"; statusLabel = "Near Capacity"; }
+    barFill.className = "progress-fill";
+
+    if (pct > 100) {
+      statusClass = "status-bad";
+      statusLabel = "Overstocked";
+      barFill.classList.add("bar-bad");
+    } else if (pct > 85) {
+      statusClass = "status-warn";
+      statusLabel = "Near Capacity";
+      barFill.classList.add("bar-warn");
+    }
+
+    barFill.style.width = `${Math.min(pct, 100)}%`;
+    badge.textContent = `${pct}% Capacity`;
 
     document.getElementById("res-stocking").innerHTML =
       `Stocking Level: <span class="${statusClass}">${pct}% (${statusLabel})</span>`;
