@@ -1,4 +1,4 @@
-name: Generate Sitemap & SEO Guides
+name: Generate Sitemap & 25 SEO Guides
 on:
   push:
     branches: [ main ]
@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build Q&A Pages and sitemap.xml
+      - name: Build 25 SEO Guides and sitemap.xml
         run: |
           node -e '
             const fs = require("fs");
@@ -23,65 +23,179 @@ jobs:
               }
             }
 
-            const guides = [
+            const manualGuides = [
               {
                 slug: "how-many-neon-tetras-in-a-20-gallon.html",
-                title: "How Many Neon Tetras in a 20-Gallon Tank? (10–15, Explained)",
-                desc: "A 20-gallon (75-litre) aquarium comfortably holds 10 to 15 neon tetras on its own, or 8 to 10 in a community tank. Check your exact tank dimensions.",
-                answer: "A 20-gallon (about 75-litre) fish tank comfortably holds <strong>10–15 neon tetras</strong> on its own, leaving safe room for biological filtration and a small clean-up crew.",
-                body: "<p>Neon tetras are peaceful, light-bodied schooling fish. Keeping them in a group of at least 6—and ideally 10 or more—reduces stress and brings out their brightest colours. If you also keep corydoras, a betta, or shrimp in the same 20-gallon aquarium, plan on 8–10 neon tetras so total bioload stays within safe limits.</p><p>Longer footprints (such as a 20-gallon long at 76 &times; 30 &times; 30 cm) provide more horizontal swimming room and surface gas exchange than tall tanks of the same volume.</p>",
+                title: "How Many Neon Tetras in a 20-Gallon Tank? (10-15, Explained)",
+                desc: "A 20-gallon (75-litre) tank comfortably holds 10 to 15 neon tetras on its own, or 8 to 10 in a community tank.",
+                answer: "A 20-gallon (about 75-litre) aquarium holds <strong>10-15 neon tetras</strong> on its own, or 8-10 with tank mates.",
+                body: "<p>Keeping neon tetras in groups of 10 or more keeps them calm and brightly coloured. Longer tanks like a 20-gallon long (76x30x30 cm) provide ideal horizontal swimming space.</p>",
                 calcUrl: "/?l=76&w=30&h=30&fish=neon-tetra&qty=12",
-                calcLabel: "Open 20-Gallon Neon Tetra Setup in Calculator"
+                calcLabel: "Open 20-Gallon Neon Tetra Setup"
               },
               {
                 slug: "how-many-guppies-in-a-10-gallon-tank.html",
-                title: "How Many Guppies in a 10-Gallon Tank? (3–5, Explained)",
-                desc: "A 10-gallon (38-litre) tank holds 3 to 5 fancy guppies safely. Calculate exact guppy stocking, water temperature, and tank volume.",
-                answer: "A 10-gallon (38-litre) aquarium safely holds <strong>3 to 5 adult guppies</strong>, depending on filtration and whether you keep males only or a breeding mix.",
-                body: "<p>Because guppies are active livebearers that reproduce rapidly, keeping an all-male trio or quartet prevents sudden overpopulation in a 38-litre tank. If keeping both sexes, follow a 1 male to 2–3 females ratio and leave extra stocking headroom for fry.</p>",
+                title: "How Many Guppies in a 10-Gallon Tank? (3-5, Explained)",
+                desc: "A 10-gallon (38-litre) tank holds 3 to 5 adult guppies safely.",
+                answer: "A 10-gallon (38-litre) tank safely supports <strong>3 to 5 adult guppies</strong> with regular weekly water changes.",
+                body: "<p>To prevent rapid overpopulation in a 38-litre aquarium, keep an all-male trio or quartet, or maintain a 1:2 male-to-female ratio.</p>",
                 calcUrl: "/?l=50&w=25&h=30&fish=guppy&qty=4",
-                calcLabel: "Open 10-Gallon Guppy Setup in Calculator"
+                calcLabel: "Open 10-Gallon Guppy Setup"
               },
               {
                 slug: "betta-fish-tank-size-guide.html",
                 title: "What Size Tank Does a Betta Fish Need? (Minimum 20L / 5 Gal)",
-                desc: "A single betta fish needs at least a 5-gallon (20-litre) heated, filtered tank—or 15–20 gallons if kept with peaceful tank mates.",
-                answer: "A single betta fish requires a minimum tank size of <strong>20 litres (5 US gallons)</strong> with a gentle filter and heater set to 25–27&deg;C.",
-                body: "<p>While bettas can survive briefly in smaller bowls, cramped unheated water causes fin rot and ammonia spikes. Choose a 20–40 litre aquarium for a single betta, or upgrade to 55–75 litres (15–20 gallons) before adding peaceful schooling tank mates like ember tetras or pygmy corydoras.</p>",
+                desc: "A single betta fish needs at least a 5-gallon (20-litre) heated, filtered tank.",
+                answer: "A single betta fish needs a minimum tank size of <strong>20 litres (5 US gallons)</strong> with a gentle filter and heater set to 25-27C.",
+                body: "<p>A 20-40 litre planted tank is ideal for a solo betta, while 55-75 litres (15-20 gallons) allows peaceful tank mates like ember tetras or pygmy corydoras.</p>",
                 calcUrl: "/?l=40&w=25&h=25&fish=betta&qty=1",
                 calcLabel: "Test Your Betta Tank Dimensions"
               },
               {
-                slug: "60x30x35-fish-tank-litres-and-stocking.html",
-                title: "60x30x35 cm Fish Tank Volume in Litres, Gallons & Weight",
-                desc: "A 60x30x35 cm aquarium holds 63 litres (16.6 US gallons) of water and weighs roughly 75–80 kg when filled with gravel and glass.",
-                answer: "A <strong>60 &times; 30 &times; 35 cm</strong> aquarium holds <strong>63.0 litres (16.6 US gallons)</strong> of water and weighs approximately 63 kg in water alone (75–80 kg total with glass and substrate).",
-                body: "<p>This standard 2-foot starter tank is ideal for a small tropical community such as 8–10 neon or ember tetras alongside 4–6 pygmy corydoras, powered by a 75W to 100W aquarium heater and ~14 kg of gravel or sand.</p>",
-                calcUrl: "/?l=60&w=30&h=35",
-                calcLabel: "Load 60x30x35 cm Tank in Calculator"
-              },
-              {
                 slug: "bristlenose-pleco-tank-size.html",
-                title: "Bristlenose Pleco Minimum Tank Size & Tank Mates (75L / 20 Gal)",
-                desc: "A single bristlenose pleco needs at least 75 to 95 litres (20–25 US gallons) with driftwood and strong filtration.",
-                answer: "A single adult bristlenose pleco requires a minimum tank size of <strong>75 to 95 litres (20–25 US gallons)</strong> due to its 12–15 cm adult size and heavy wood-grazing waste.",
-                body: "<p>Unlike common plecos that grow over 45 cm, bristlenose plecos stay compact and make peaceful algae eaters for community tanks. Always include natural driftwood for digestion and ensure your filter turns over the tank volume 4–5 times per hour.</p>",
+                title: "Bristlenose Pleco Minimum Tank Size (75L / 20 Gal)",
+                desc: "A single bristlenose pleco needs at least 75 to 95 litres (20-25 US gallons).",
+                answer: "A single adult bristlenose pleco requires at least <strong>75 to 95 litres (20-25 US gallons)</strong> with driftwood and strong filtration.",
+                body: "<p>Bristlenose plecos stay around 12-15 cm and make peaceful community algae eaters. Always provide natural driftwood for digestion.</p>",
                 calcUrl: "/?l=75&w=30&h=35&fish=bristlenose-pleco&qty=1",
                 calcLabel: "Check Bristlenose Pleco Stocking"
               },
               {
+                slug: "goldfish-tank-size-guide.html",
+                title: "Goldfish Tank Size Guide: Fancy vs Common Goldfish",
+                desc: "Fancy goldfish need 75-110L (20-30 gal) while common goldfish need 200+ litres.",
+                answer: "<strong>Fancy goldfish</strong> require at least <strong>75-110 litres (20-30 US gallons)</strong>, whereas <strong>common goldfish</strong> need <strong>200+ litres (55+ gallons)</strong>.",
+                body: "<p>Goldfish produce heavy ammonia waste and thrive in cool, well-oxygenated water (18-22C) with oversized filtration.</p>",
+                calcUrl: "/?l=90&w=38&h=40&fish=fancy-goldfish&qty=1",
+                calcLabel: "Calculate Goldfish Tank Stocking"
+              },
+              {
+                slug: "angelfish-tank-size-and-mates.html",
+                title: "Angelfish Minimum Tank Size & Tank Mates (110L / 30 Gal)",
+                desc: "Freshwater angelfish grow tall and need at least a 30-gallon (110-litre) aquarium.",
+                answer: "A pair of freshwater angelfish needs at least a <strong>110-litre (30 US gallon)</strong> aquarium at least <strong>45-50 cm high</strong>.",
+                body: "<p>Keep angelfish at 25-28C alongside deeper-bodied community fish like rummy-nose tetras and corydoras rather than tiny neon tetras.</p>",
+                calcUrl: "/?l=80&w=35&h=45&fish=angelfish&qty=2",
+                calcLabel: "Load Angelfish Setup in Calculator"
+              },
+              {
+                slug: "cherry-shrimp-tank-size-guide.html",
+                title: "How Many Cherry Shrimp Per Gallon / Litre? (5-10 per Gal)",
+                desc: "Keep 5 to 10 Neocaridina cherry shrimp per US gallon (1.5 to 2.5 per litre).",
+                answer: "A cycled aquarium comfortably supports <strong>5 to 10 cherry shrimp per US gallon</strong> (roughly <strong>1.5 to 2.5 shrimp per litre</strong>).",
+                body: "<p>Start with 10-15 cherry shrimp in a 20-40 litre planted tank with live moss and a sponge filter.</p>",
+                calcUrl: "/?l=40&w=25&h=25&fish=cherry-shrimp&qty=15",
+                calcLabel: "Open Cherry Shrimp Nano Setup"
+              },
+              {
+                slug: "oscar-fish-tank-size-guide.html",
+                title: "Oscar Fish Minimum Tank Size: 280L (75 Gal) for One",
+                desc: "A single adult Oscar cichlid needs at least a 75-gallon (280-litre) aquarium.",
+                answer: "One adult Oscar cichlid requires at least a <strong>280-litre (75 US gallon)</strong> aquarium, and a pair requires <strong>470+ litres (125+ gallons)</strong>.",
+                body: "<p>Oscars grow 30-35 cm and require heavy external canister filtration and large, sturdy tank mates.</p>",
+                calcUrl: "/?l=120&w=45&h=50&fish=oscar&qty=1",
+                calcLabel: "Check Oscar Tank Volume & Bioload"
+              },
+              {
+                slug: "clownfish-tank-size-guide.html",
+                title: "Ocellaris Clownfish Minimum Tank Size (75L / 20 Gal Marine)",
+                desc: "A pair of Ocellaris clownfish needs at least a 20-gallon (75-litre) marine tank.",
+                answer: "A pair of Ocellaris clownfish requires a minimum saltwater tank size of <strong>75 litres (20 US gallons)</strong> at 24-27C.",
+                body: "<p>Larger marine tanks (110-150+ litres) keep salinity and nitrate levels far more stable for beginners.</p>",
+                calcUrl: "/?l=60&w=35&h=38&fish=ocellaris-clownfish&qty=2",
+                calcLabel: "Open Saltwater Clownfish Setup"
+              },
+              {
+                slug: "corydoras-catfish-tank-size.html",
+                title: "Corydoras Catfish Tank Size & Schooling Guide (6+ Group)",
+                desc: "Corydoras catfish need a 60-75 litre (15-20 gallon) tank with soft sand.",
+                answer: "Standard corydoras species thrive in <strong>60-75+ litres (15-20+ US gallons)</strong> kept in groups of <strong>6 or more</strong> over smooth sand.",
+                body: "<p>For nano tanks around 38-40 litres (10 gallons), choose Pygmy Corydoras, which stay under 2.5 cm.</p>",
+                calcUrl: "/?l=60&w=30&h=35&fish=corydoras-panda&qty=6",
+                calcLabel: "Test Corydoras School Stocking"
+              },
+              {
                 slug: "how-much-gravel-or-sand-for-fish-tank.html",
                 title: "How Much Gravel or Sand Do I Need for My Fish Tank?",
-                desc: "Use 1 to 1.5 kg of gravel or sand per 4 litres (roughly 1 to 1.5 lbs per US gallon) for a standard 4–5 cm substrate bed.",
-                answer: "Plan on roughly <strong>1.5 kg of gravel or sand per 10 litres of tank volume</strong> (about 1 to 1.5 lbs per US gallon) to create a healthy 4–5 cm (1.5–2 inch) substrate layer.",
-                body: "<p>For live planted aquariums, aim for a 5–6 cm depth using lightweight aqua soil (~0.90 kg/L) or capped sand (~1.70 kg/L) so plant roots anchor securely without compacting.</p>",
+                desc: "Use 1.5 kg of gravel or sand per 10 litres (1-1.5 lbs per gallon) for a 4-5 cm bed.",
+                answer: "Plan on roughly <strong>1.5 kg of gravel or sand per 10 litres of tank volume</strong> (1 to 1.5 lbs per US gallon) for a 4-5 cm substrate bed.",
+                body: "<p>Multiply length x width x depth (cm) / 1000 x material density (1.55 gravel, 1.70 sand, 0.90 aqua soil) for exact weight.</p>",
                 calcUrl: "/?l=60&w=30&h=35",
                 calcLabel: "Calculate Exact Substrate Weight"
+              },
+              {
+                slug: "aquarium-heater-wattage-chart.html",
+                title: "Aquarium Heater Wattage Guide: Watts Per Litre / Gallon",
+                desc: "Choose 1 to 1.5 watts per litre (3 to 5 watts per US gallon).",
+                answer: "Use <strong>1.0 to 1.5 watts per litre</strong> (roughly <strong>3 to 5 watts per US gallon</strong>) to heat tropical aquariums.",
+                body: "<p>For large tanks over 200 litres, splitting wattage across two heaters provides even heat distribution and redundancy.</p>",
+                calcUrl: "/?l=90&w=40&h=45",
+                calcLabel: "Calculate Recommended Heater Wattage"
+              },
+              {
+                slug: "fish-for-a-10-gallon-tank.html",
+                title: "Best Fish for a 10-Gallon (38-Litre) Tank: Stocking Ideas",
+                desc: "Top stocking ideas for a 10-gallon (38L) aquarium including Betta, Ember Tetras, and Shrimp.",
+                answer: "A 10-gallon (38-litre) aquarium suits <strong>1 Betta</strong>, or <strong>8-10 nano schooling fish</strong> (Ember Tetras or Chili Rasboras) with shrimp.",
+                body: "<p>Avoid high-waste or active swimmers like goldfish, plecos, mollies, or tiger barbs in a 38-litre tank.</p>",
+                calcUrl: "/?l=50&w=25&h=30&fish=ember-tetra&qty=8",
+                calcLabel: "Build a 10-Gallon Stocking Plan"
+              },
+              {
+                slug: "fish-for-a-120-litre-tank.html",
+                title: "Best Fish for a 120-Litre (32-Gallon) Community Tank",
+                desc: "A 120-litre (80x35x43 cm) aquarium holds a centrepiece pair, 12-fish school, and bottom crew.",
+                answer: "A 120-litre (32 US gallon) community tank supports <strong>12-15 schooling fish</strong>, <strong>6-8 corydoras</strong>, <strong>1 bristlenose pleco</strong>, and a centrepiece pair.",
+                body: "<p>With 120 litres of volume, water temperature and pH remain far more stable than nano tanks.</p>",
+                calcUrl: "/?l=80&w=35&h=43",
+                calcLabel: "Build a 120-Litre Tank Setup"
+              },
+              {
+                slug: "how-much-does-a-fish-tank-weigh.html",
+                title: "How Much Does a Full Fish Tank Weigh? (Litres & Gallons)",
+                desc: "Freshwater weighs 1 kg per litre (8.34 lbs/gal) plus 20-25% for glass and substrate.",
+                answer: "Water weighs <strong>1 kg per litre</strong> (8.34 lbs/gal) for freshwater and <strong>1.025 kg/L</strong> for saltwater—add <strong>20%-25%</strong> for glass and substrate.",
+                body: "<p>A 60x30x35 cm (63L) tank weighs roughly 78-82 kg filled, while a 240L tank weighs ~300 kg total.</p>",
+                calcUrl: "/?l=60&w=30&h=35",
+                calcLabel: "Calculate Your Tank Water Weight"
               }
             ];
-            const relatedNav = guides.map(g => `<a class="species-pill" href="/${g.slug}">${g.title.split("?")[0].split("(")[0].trim()}</a>`).join(" ");
 
-            guides.forEach(g => {
+            const tankSizes = [
+              { l: 30, w: 30, h: 30, label: "30x30x30 cm (27L / 7 Gal Cube)" },
+              { l: 45, w: 28, h: 30, label: "45x28x30 cm (38L / 10 Gal)" },
+              { l: 60, w: 30, h: 30, label: "60x30x30 cm (54L / 14 Gal)" },
+              { l: 60, w: 30, h: 35, label: "60x30x35 cm (63L / 16.6 Gal)" },
+              { l: 76, w: 30, h: 30, label: "30x12x12 in / 76x30x30 cm (20 Gal Long)" },
+              { l: 61, w: 31, h: 41, label: "24x12x16 in / 61x31x41 cm (20 Gal High)" },
+              { l: 91, w: 31, h: 41, label: "36x12x16 in / 91x31x41 cm (30 Gal)" },
+              { l: 91, w: 46, h: 41, label: "36x18x16 in / 91x46x41 cm (40 Gal Breeder)" },
+              { l: 122, w: 33, h: 53, label: "48x13x21 in / 122x33x53 cm (55 Gal)" },
+              { l: 122, w: 46, h: 53, label: "48x18x21 in / 122x46x53 cm (75 Gal)" }
+            ];
+            tankSizes.forEach(t => {
+              const litres = ((t.l * t.w * t.h) / 1000).toFixed(1);
+              const gals = (litres * 0.264172).toFixed(1);
+              const subKg = ((t.l * t.w * 5) / 1000 * 1.55).toFixed(1);
+              const heaterW = Math.ceil((litres * 1.3) / 25) * 25;
+              const slug = `${t.l}x${t.w}x${t.h}-aquarium-volume-litres-gallons.html`;
+              manualGuides.push({
+                slug,
+                title: `${t.label} Aquarium Volume, Weight & Stocking`,
+                desc: `A ${t.l}x${t.w}x${t.h} cm tank holds ${litres}L (${gals} gal), needs ${subKg} kg substrate, and uses a ${heaterW}W heater.`,
+                answer: `A <strong>${t.l} x ${t.w} x ${t.h} cm</strong> aquarium holds <strong>${litres} litres (${gals} US gallons)</strong> and weighs ~<strong>${Math.round(litres)} kg</strong> in water alone.`,
+                body: `<p>For a 5 cm substrate bed, you need roughly <strong>${subKg} kg</strong> of gravel (${(subKg * 2.20462).toFixed(1)} lbs) and a <strong>${heaterW}W</strong> heater.</p>`,
+                calcUrl: `/?l=${t.l}&w=${t.w}&h=${t.h}`,
+                calcLabel: `Load ${t.l}x${t.w}x${t.h} cm Tank in Calculator`
+              });
+            });
+
+            const relatedNav = manualGuides.map(g => {
+              const short = g.title.split("?")[0].split("(")[0].split(":")[0].trim();
+              return `<a class="species-pill" href="/${g.slug}">${short}</a>`;
+            }).join(" ");
+
+            manualGuides.forEach(g => {
               const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -116,7 +230,7 @@ jobs:
     </div>
   </section>
   <section class="card">
-    <div class="card-header"><span class="step-badge">&#9733;</span><h2>More Aquarium Sizing Guides</h2></div>
+    <div class="card-header"><span class="step-badge">&#9733;</span><h2>25 Aquarium Sizing &amp; Stocking Guides</h2></div>
     <div class="species-links-grid">${relatedNav}</div>
   </section>
   <footer>
@@ -129,7 +243,7 @@ jobs:
             });
 
             const urls = [`  <url><loc>${domain}/</loc><priority>1.0</priority></url>`];
-            guides.forEach(g => urls.push(`  <url><loc>${domain}/${g.slug}</loc><priority>0.9</priority></url>`));
+            manualGuides.forEach(g => urls.push(`  <url><loc>${domain}/${g.slug}</loc><priority>0.9</priority></url>`));
 
             const seen = new Set();
             window.RAW_SPECIES.forEach(s => {
@@ -143,9 +257,9 @@ jobs:
             const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="${ns}">\n${urls.join("\n")}\n</urlset>`;
             fs.writeFileSync("sitemap.xml", xml);
           '
-      - name: Commit generated guides and sitemap.xml
+      - name: Commit 25 guides and sitemap.xml
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add *.html sitemap.xml
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Build SEO Q&A guides and sitemap" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Build 25 SEO guides and sitemap" && git push)
