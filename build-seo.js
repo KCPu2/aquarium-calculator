@@ -219,7 +219,11 @@ manualGuides.forEach(g => {
     <div class="species-links-grid">${relatedNav}</div>
   </section>
   <footer>
-    <p>All figures are general informational estimates. Verify equipment and water parameters independently. &copy; 2026 <strong>TheFishTankCalculator.com</strong>.</p>
+    <div class="result-box" style="margin-top:0; margin-bottom:14px; background:#fffbeb; border-color:#fde68a;">
+      <strong style="color:#92400e; display:block; margin-bottom:4px;">&#9888; Important Disclaimer &amp; Limitation of Liability</strong>
+      <p style="margin:0; font-size:0.8rem; color:#78350f; line-height:1.5;">All calculations, stocking estimates, and species guidelines on this page are general informational approximations only and may contain errors. You assume sole risk for your aquarium setup and livestock. <a href="/#disclaimer" style="color:#92400e; font-weight:700; text-decoration:underline;">Read our full Disclaimer &amp; Complete Limitation of Liability on the homepage &rarr;</a></p>
+    </div>
+    <p>&copy; 2026 <strong>TheFishTankCalculator.com</strong>. All rights reserved.</p>
   </footer>
 </main>
 </body>
