@@ -244,7 +244,7 @@ function calculateAll() {
 
   const wattFactor = parseFloat(document.getElementById("sel-temp-rise").value);
   const rawWatts = litres * wattFactor;
-  const standardHeaters =;
+  const standardHeaters = new Array(25, 50, 75, 100, 150, 200, 300, 400, 500);
   const recHeater = standardHeaters.find(w => w >= rawWatts) || Math.ceil(rawWatts / 50) * 50;
 
   document.getElementById("res-heater").textContent =
