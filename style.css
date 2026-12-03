@@ -21,7 +21,7 @@ body {
 }
 .container { max-width: 680px; margin: 0 auto; padding: 0 14px; }
 
-/* HEADER */
+/* HEADER & BRANDING */
 .hero-header {
   background: linear-gradient(135deg, #082f49 0%, #0e7490 100%);
   color: #ffffff;
@@ -29,7 +29,20 @@ body {
   margin-bottom: 18px;
 }
 .logo-wrap { display: flex; align-items: center; gap: 12px; }
-.site-logo { width: 44px; height: 44px; flex-shrink: 0; }
+.domain-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+.site-logo { width: 46px; height: 46px; flex-shrink: 0; }
 .hero-header h1 { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
 .hero-header p { color: #bae6fd; font-size: 0.85rem; margin-top: 3px; }
 
